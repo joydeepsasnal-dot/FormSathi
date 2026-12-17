@@ -238,3 +238,7 @@ body{background:#100e0d;color:#f3eee8}
 :root[data-theme="light"] .ssc-page .empty-state b{color:#20372c}
 :root[data-theme="light"] .ssc-page .empty-state span{color:#596a60}
 @media(max-width:700px){.portal-filters button{min-height:44px;font-size:12px}.tracker-empty b{font-size:16px}.tracker-empty span{font-size:13px}.search-box input{font-size:16px}}
+.dropzone b{color:#f2e9e1!important;font-size:15px}.dropzone small{color:#c6b7ab!important;font-size:12px}.preview-empty b{color:#f2e9e1!important;font-size:14px}.preview-empty small{color:#c6b7ab!important;font-size:12px}.privacy-strip{font-size:12px;line-height:1.5}.inner-heading p{font-size:15px;line-height:1.6}.search-box kbd{padding:5px 8px}
+:root[data-theme="light"] .dropzone b,:root[data-theme="light"] .preview-empty b{color:#20372c!important}
+:root[data-theme="light"] .dropzone small,:root[data-theme="light"] .preview-empty small{color:#596a60!important}
+@media(max-width:700px){.dropzone b{font-size:15px}.dropzone small,.preview-empty small{font-size:12px}.preview-empty b{font-size:14px}.privacy-strip{font-size:12px}.inner-heading p{font-size:15px}}
