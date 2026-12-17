@@ -293,3 +293,21 @@ body{background:#100e0d;color:#f3eee8}
   .hero{min-height:560px;padding-top:52px;padding-bottom:58px}
   .hero-art{min-height:430px}
 }
+
+/* Make the secondary homepage actions easier to scan and tap on phones. */
+.hero-secondary-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:3px}
+.hero-browse-link{display:inline-flex;min-height:40px;align-items:center;justify-content:center;gap:7px;margin:0;padding:0 12px;border:1px solid #514237;border-radius:10px;background:#211c18;color:#f0a16a;font-size:12px;font-weight:700;white-space:nowrap;transition:border-color .18s,background .18s}
+.hero-browse-link:hover{border-color:#a96235;background:#2a211a;color:#ffd0a8}
+@media(max-width:700px){
+  .hero-secondary-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:4px}
+  .hero-browse-link{width:100%;min-height:44px;padding:0 8px;font-size:12px}
+  .trust-row{margin-top:16px}
+  .site-checker{gap:14px;padding:18px 16px}
+  .site-checker-intro .section-kicker{font-size:11px}
+  .site-checker-intro h2{font-size:20px;line-height:1.3}
+  .site-checker-hint{font-size:13px;line-height:1.6}
+  .site-checker-form input{min-height:52px}
+}
+@media(max-width:360px){.hero-secondary-actions{grid-template-columns:minmax(0,1fr)}}
+:root[data-theme="light"] .hero-browse-link{border-color:#d7d4ca;background:#fffdf9;color:#31583c}
+:root[data-theme="light"] .hero-browse-link:hover{border-color:#c98150;background:#fff5ec;color:#714324}
