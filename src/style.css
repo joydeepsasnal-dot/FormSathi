@@ -283,3 +283,13 @@ body{background:#100e0d;color:#f3eee8}
   .action-arrow{position:static;grid-column:3;grid-row:1 / span 2;align-self:center;justify-self:end;display:grid;place-items:center;width:32px;height:32px;border:1px solid #514237;border-radius:50%;background:#211c18;color:#f0a166}
 }
 :root[data-theme="light"] .action-arrow{border-color:#d7d4ca;background:#fffdf9;color:#6b573d}
+
+/* Give the homepage hero a little more room on desktop without crowding mobile. */
+@media(min-width:981px){
+  .hero.page-wrap{width:min(1200px,calc(100% - 48px));min-height:620px;padding:54px 42px 62px;gap:50px}
+  .hero-art{min-height:470px}
+}
+@media(min-width:701px) and (max-width:980px){
+  .hero{min-height:560px;padding-top:52px;padding-bottom:58px}
+  .hero-art{min-height:430px}
+}
