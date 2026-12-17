@@ -91,4 +91,36 @@ body{background:#f3f5f2;color:var(--ink)}
 .site-check-result.unknown,.site-check-result.warning{border-color:#e6d0ad;background:#fff8ec;color:#765324}
 .site-check-result.invalid{border-color:#e3c4ba;background:#fff3ef;color:#7d4134}
 @media(max-width:700px){.site-checker{gap:11px;margin:17px auto 25px;padding:16px 14px;border-radius:12px}.site-checker-intro{gap:10px}.site-checker-icon{width:36px;height:36px}.site-checker-intro h2{font-size:19px;line-height:1.25}.site-checker-intro p{font-size:14px}.site-checker-form{flex-direction:column}.site-checker-form button{width:100%}.site-checker-hint{font-size:12px}.site-check-result{padding:11px}.site-check-result p{font-size:14px}.site-checker-browse{min-height:40px}}
-
+/* FormSathi dashboard refresh: warm, focused, high-contrast workspace */
+:root{--ink:#f3eee8;--paper:#13110f;--forest:#e87832;--sage:#f1a25e;--muted:#b7aaa0;--line:#3c3129;--orange:#ef7d36}
+body{background:#100e0d;color:#f3eee8}
+.app-shell{background:#100e0d!important;color:#f3eee8!important}
+.topbar{background:rgba(19,17,15,.94);border-bottom:1px solid #352b24;box-shadow:0 8px 28px #0005}
+.brand,.nav-link{color:#eee7df}.brand-mark{background:#e97832;color:#1d130d;border-radius:12px}.brand-accent{color:#f0a15d}.brand small{color:#a99b90}
+.nav-link:hover,.nav-link.active{color:#fff;background:#302720}.language-button,.saved-button{background:#211b17;border-color:#40342c;color:#eee7df}
+.hero{background:radial-gradient(ellipse at 90% 6%,#71371666,transparent 35%),linear-gradient(135deg,#211a16,#171311 70%);border:1px solid #453126;border-radius:24px;box-shadow:0 24px 70px #0003}
+.hero .eyebrow,.inner-page .eyebrow,.ssc-hero .eyebrow{color:#efaa72}.hero h1,.hero h2,.inner-heading h1,.ssc-hero h1{color:#fbf5ef}.hero h1 em,.inner-heading h1 em{color:#f5a466}.hero-desc,.inner-heading p,.ssc-hero p{color:#c1b4a9}
+.page-wrap,.inner-page,.section-heading,.action-heading,.tool-card-heading h2{color:#f0e9e2}
+.action-card,.service-card,.portal-card,.scholar-card,.guide-card,.tool-card,.tracker-card,.filter-panel,.document-card,.status-card{background:#1c1916!important;border-color:#3b3129!important;color:#eee7df;box-shadow:0 10px 28px #0003}
+.action-card:hover,.service-card:hover,.portal-card:hover,.scholar-card:hover{border-color:#8a512f!important;transform:translateY(-2px)}
+.action-card h3,.service-card h3,.portal-card h3,.scholar-body h3,.guide-card h2,.tool-card h2,.tracker-card h3,.inner-heading h2{color:#f5eee7}
+.action-card p,.service-card p,.portal-card p,.scholar-meta,.tool-card p,.tracker-card p,.guide-card p,.source-disclaimer,.safety-note,.empty-state{color:#bcaea3}
+.category-pill,.scholar-domain,.year-status,.source-disclaimer,.safety-note{background:#25201b;border-color:#493a2e;color:#e1d2c4}
+.provider-line,.scholar-domain b,.year-status b{color:#e6d8cb}.status-pill{background:#29231e;border-color:#514337;color:#e5d8ca}
+.status-pill.open{background:#193126;border-color:#316344;color:#a8ddb3}.status-pill.closed{background:#3b241c;border-color:#74432e;color:#ffbe94}.status-pill.neutral{background:#302a20;border-color:#5d4d34;color:#e8cf9b}
+.filter-controls select,.search-box,.site-checker-form input,.form-label input,.form-label select{background:#141210!important;border-color:#514237!important;color:#f3eee8!important}
+.filter-controls label,.form-label,.tool-help,.tool-message,.site-checker-hint{color:#c8b9ad}
+.search-box::placeholder,.site-checker-form input::placeholder{color:#95877d}
+.primary-cta,.site-checker-form button,.tool-run,.download-btn{background:#ed7934!important;border-color:#ed7934!important;color:#21150e!important;box-shadow:0 6px 20px #d9602733}
+.primary-cta:hover,.site-checker-form button:hover,.tool-run:hover{background:#ff9148!important}
+.outline-btn,.source-btn,.official-btn,.steps-btn,.back-link,.tool-tab{background:#211c18!important;border-color:#514237!important;color:#f1e7de!important}
+.outline-btn:hover,.source-btn:hover,.official-btn:hover,.steps-btn:hover,.tool-tab:hover,.tool-tab.active{background:#34271f!important;border-color:#a75e32!important;color:#ffc28f!important}
+.site-checker{background:radial-gradient(ellipse at 100% 0,#6f351e55,transparent 55%),#1d1916;border-color:#574131;box-shadow:0 16px 42px #0004}
+.site-checker-icon{background:#36251b;border-color:#714425;color:#f5a466}.site-checker-intro .section-kicker{color:#f0a56b}.site-checker-intro h2{color:#fbf3ec}.site-checker-intro p{color:#c1b1a5}.site-checker-browse{color:#f2a066}
+.site-check-result.match{background:#1a3025;border-color:#386d4d;color:#b3e1bb}.site-check-result.unknown,.site-check-result.warning{background:#392c1c;border-color:#735329;color:#f3d296}.site-check-result.invalid{background:#3b241e;border-color:#754433;color:#ffb9a0}.site-check-result code{background:#171310;color:#f0e5db}
+.dropzone,.preview-empty,.file-preview,.output-preview,.photo-row,.privacy-strip,.tool-help{background:#171412!important;border-color:#493a30!important;color:#ede4db}
+.tool-tabs{background:#181513;border:1px solid #3a3028;border-radius:13px;padding:5px}.tool-tab{border-color:transparent!important}.number-dot{background:#3d281c;color:#ffa564}.fake-check{border-color:#8a654c}
+.round-arrow,.feature-icon,.icon-tile{background:#3a271b!important;color:#f3a367!important;border-color:#62432e!important}
+.footer,.site-footer{background:#151210!important;border-color:#362c25!important;color:#b9aaa0}
+::selection{background:#d96b2e;color:#fff}
+@media(max-width:700px){.hero{border-radius:19px}.action-card,.portal-card,.scholar-card{box-shadow:0 6px 18px #0004}.app-shell{padding-bottom:env(safe-area-inset-bottom)}}
