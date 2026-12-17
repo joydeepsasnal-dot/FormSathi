@@ -227,3 +227,14 @@ body{background:#100e0d;color:#f3eee8}
 :root[data-theme="light"] .portal-card .official-domain b,:root[data-theme="light"] .ssc-card .official-domain b{color:#294a35}
 @media(min-width:701px){.topbar-inner{gap:16px}.desktop-nav{gap:3px}.nav-link{padding:10px 11px}.header-actions{gap:7px}.tool-layout{gap:16px}.tool-card{padding:22px}.scholarship-grid{gap:18px}}
 @media(max-width:700px){.tool-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.tool-tab{min-height:46px;justify-content:center;padding:8px;font-size:13px}.tool-card-heading h2{font-size:19px}.form-label,.tracker-form .form-label,.eligibility-controls .form-label,.smart-check-controls .form-label{font-size:14px}.form-label small,.tracker-form .form-label small{font-size:12px}.ssc-card p{font-size:14px;line-height:1.5}.ssc-card .official-btn{font-size:13px;min-height:44px}.scholar-meta span{font-size:12px}.category-pill,.status-pill{font-size:11px}.results-heading{font-size:12px}.portal-card-main p,.portal-card .official-domain{font-size:13px}.desktop-nav .nav-link{white-space:nowrap}.saved-button>span:last-child{white-space:nowrap}}
+.tracker-empty{color:#d1c2b6}.tracker-empty b{color:#f4eee7;font-size:17px}.tracker-empty span{color:#c1b1a6;font-size:14px;line-height:1.5}.portal-filters button{min-height:42px;padding:9px 14px;border:1px solid #514237;background:#211c18;color:#ede4db;font-size:13px}.portal-filters button.selected{border-color:#ed7934;background:#ed7934;color:#21150e}.search-box kbd{border:1px solid #514237;border-radius:6px;background:#302820;color:#f1c39e;font-size:12px}.search-box input{font-size:16px}.ssc-page .empty-state{color:#d1c2b6}.ssc-page .empty-state b{color:#f4eee7}.ssc-page .empty-state span{color:#c1b1a6}
+:root[data-theme="light"] .tracker-empty{color:#52645a}
+:root[data-theme="light"] .tracker-empty b{color:#20372c}
+:root[data-theme="light"] .tracker-empty span{color:#596a60}
+:root[data-theme="light"] .portal-filters button{background:#fffdf9;border-color:#d9d7cd;color:#344b3d}
+:root[data-theme="light"] .portal-filters button.selected{background:#1f4b3a;border-color:#1f4b3a;color:#fff}
+:root[data-theme="light"] .search-box kbd{background:#f0eee8;border-color:#d6d3c9;color:#52645a}
+:root[data-theme="light"] .ssc-page .empty-state{color:#52645a}
+:root[data-theme="light"] .ssc-page .empty-state b{color:#20372c}
+:root[data-theme="light"] .ssc-page .empty-state span{color:#596a60}
+@media(max-width:700px){.portal-filters button{min-height:44px;font-size:12px}.tracker-empty b{font-size:16px}.tracker-empty span{font-size:13px}.search-box input{font-size:16px}}
