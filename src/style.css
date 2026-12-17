@@ -264,3 +264,22 @@ body{background:#100e0d;color:#f3eee8}
 .year-status{background:transparent!important;border:0;border-top:1px solid #493b30;border-bottom:1px solid #493b30;border-radius:0;padding:11px 0}.year-status b{flex:1;min-width:0}.scholar-domain{background:transparent!important;border:0;border-bottom:1px solid #42372d;border-radius:0;padding:10px 0;margin:0}.scholar-body .eligibility{margin:13px 0}
 :root[data-theme="light"] .year-status{background:transparent!important;border-color:#d7ded4}
 :root[data-theme="light"] .scholar-domain{background:transparent!important;border-color:#e0e5dc}
+
+/* Organize the homepage actions into a consistent, easy-to-scan dashboard. */
+@media(min-width:701px){
+  .action-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+  .action-card{display:grid;grid-template-columns:48px minmax(0,1fr) 36px;grid-template-rows:auto auto;align-items:center;column-gap:16px;row-gap:7px;min-height:128px;padding:20px;text-align:left}
+  .action-icon{grid-column:1;grid-row:1 / span 2;align-self:center;width:48px;height:48px;margin:0}
+  .action-card strong{grid-column:2;grid-row:1;align-self:end;margin:0;font-size:16px}
+  .action-card small{grid-column:2;grid-row:2;align-self:start;font-size:13px}
+  .action-arrow{position:static;grid-column:3;grid-row:1 / span 2;align-self:center;justify-self:end;display:grid;place-items:center;width:36px;height:36px;border:1px solid #514237;border-radius:50%;background:#211c18;color:#f0a166}
+}
+@media(max-width:480px){
+  .action-grid{grid-template-columns:minmax(0,1fr);gap:10px}
+  .action-card{display:grid;grid-template-columns:40px minmax(0,1fr) 32px;grid-template-rows:auto auto;align-items:center;column-gap:13px;row-gap:5px;min-height:98px;padding:14px;text-align:left}
+  .action-icon{grid-column:1;grid-row:1 / span 2;align-self:center;width:40px;height:40px;margin:0}
+  .action-card strong{grid-column:2;grid-row:1;align-self:end;margin:0;font-size:15px}
+  .action-card small{grid-column:2;grid-row:2;align-self:start;font-size:12px}
+  .action-arrow{position:static;grid-column:3;grid-row:1 / span 2;align-self:center;justify-self:end;display:grid;place-items:center;width:32px;height:32px;border:1px solid #514237;border-radius:50%;background:#211c18;color:#f0a166}
+}
+:root[data-theme="light"] .action-arrow{border-color:#d7d4ca;background:#fffdf9;color:#6b573d}
