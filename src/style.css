@@ -421,3 +421,34 @@ body{font-size:16px;line-height:1.55}
   .guide-side-link{min-height:46px}
   .guide-extra>summary{padding:13px 14px;font-size:14px}
 }
+
+/* Stack the guide instead of letting its desktop sidebar force sideways scrolling. */
+@media(max-width:700px){
+  .guide-layout{grid-template-columns:minmax(0,1fr);width:100%;min-width:0}
+  .guide-side,.guide-content{width:100%;min-width:0}
+}
+
+/* The dark theme needs its own guide-side and checklist colors for readable contrast. */
+:root:not([data-theme="light"]) .guide-side{background:#1c1916;border-color:#493a30;color:#eee7df}
+:root:not([data-theme="light"]) .side-progress{border-color:#45382e}
+:root:not([data-theme="light"]) .side-progress>span{color:#c6b7aa}
+:root:not([data-theme="light"]) .side-progress strong{color:#f1e7de}
+:root:not([data-theme="light"]) .guide-side-link{color:#d0c2b7}
+:root:not([data-theme="light"]) .guide-side-link.selected{background:#36271d;border:1px solid #765033;color:#ffc28f}
+:root:not([data-theme="light"]) .side-help{border-color:#45382e;color:#f0a16a}
+:root:not([data-theme="light"]) .side-help span{color:#eee5dc}
+:root:not([data-theme="light"]) .side-help small{color:#bdb0a5}
+:root:not([data-theme="light"]) .guide-card .check-row{color:#eee7df;border-color:#453a31}
+:root:not([data-theme="light"]) .prepare-link{color:#f0a16a}
+:root:not([data-theme="light"]) .step-row{border-color:#453a31}
+:root:not([data-theme="light"]) .step-row b,:root:not([data-theme="light"]) .field-label{color:#f1e9e1}
+:root:not([data-theme="light"]) .step-row small,:root:not([data-theme="light"]) .field-example>p{color:#c6b9ae}
+:root:not([data-theme="light"]) .field-label span{color:#d0bcae}
+:root:not([data-theme="light"]) .correction-box{background:#29231d;border:1px solid #514237}
+:root:not([data-theme="light"]) .correction-box b{color:#f5eee7}
+:root:not([data-theme="light"]) .correction-box p,:root:not([data-theme="light"]) .stage-advice{color:#c9bbb0}
+:root[data-theme="light"] .guide-side{background:#fffdf9;border-color:#e2ded5;color:#20372c}
+:root[data-theme="light"] .side-progress>span{color:#637267}
+:root[data-theme="light"] .side-progress strong,:root[data-theme="light"] .guide-side-link{color:#344b3d}
+:root[data-theme="light"] .side-help span{color:#405844}
+:root[data-theme="light"] .side-help small{color:#66746b}
