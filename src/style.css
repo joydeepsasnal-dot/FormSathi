@@ -452,3 +452,12 @@ body{font-size:16px;line-height:1.55}
 :root[data-theme="light"] .side-progress strong,:root[data-theme="light"] .guide-side-link{color:#344b3d}
 :root[data-theme="light"] .side-help span{color:#405844}
 :root[data-theme="light"] .side-help small{color:#66746b}
+.doc-checklist .check-row{gap:12px;padding:10px 0;font-size:15px}
+.doc-checklist .prepare-link{min-height:40px;padding:7px 10px;border:1px solid #514237;border-radius:9px;background:#29211b;font-size:12px}
+:root[data-theme="light"] .doc-checklist .prepare-link{border-color:#d9d6cc;background:#f8f5ed;color:#31583c}
+@media(max-width:700px){
+  .doc-checklist .check-row{display:grid;grid-template-columns:20px minmax(0,1fr);align-items:start;gap:7px 12px;padding:13px 0}
+  .doc-checklist .check-row .fake-check{grid-column:1;grid-row:1;margin-top:2px}
+  .doc-checklist .check-row>span:not(.fake-check){grid-column:2;grid-row:1}
+  .doc-checklist .prepare-link{grid-column:2;grid-row:2;justify-self:start;min-height:44px;margin:2px 0 0}
+}
