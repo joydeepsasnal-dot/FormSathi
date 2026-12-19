@@ -311,3 +311,113 @@ body{background:#100e0d;color:#f3eee8}
 @media(max-width:360px){.hero-secondary-actions{grid-template-columns:minmax(0,1fr)}}
 :root[data-theme="light"] .hero-browse-link{border-color:#d7d4ca;background:#fffdf9;color:#31583c}
 :root[data-theme="light"] .hero-browse-link:hover{border-color:#c98150;background:#fff5ec;color:#714324}
+
+/* A consistent, readable layout across discovery, guide, toolkit and tracker pages. */
+body{font-size:16px;line-height:1.55}
+.eyebrow,.section-kicker{font-size:11px;line-height:1.45;letter-spacing:.12em}
+.inner-page{padding-top:24px;padding-bottom:clamp(40px,6vw,72px)}
+.inner-page>.back-link{min-height:44px;margin-bottom:12px;font-size:14px}
+.inner-heading{padding:24px 0 28px}
+.inner-heading h1{font-size:clamp(34px,4vw,48px);line-height:1.15;letter-spacing:-.035em;margin:14px 0 10px}
+.inner-heading p,.ssc-hero p{font-size:16px;line-height:1.65}
+.search-box{height:60px;margin-bottom:24px;border-radius:14px}
+.search-box input{font-size:16px}
+.portal-filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.portal-filters button{min-height:44px;padding:10px 15px;border-radius:24px;font-size:14px}
+.results-heading{font-size:14px;line-height:1.45}
+.portal-card{min-height:136px;padding:22px;border-radius:16px}
+.portal-card h3{font-size:21px;line-height:1.3}
+.official-domain{font-size:13px;line-height:1.5}
+.portal-card-main p{font-size:14px;line-height:1.55}
+.official-btn,.steps-btn,.outline-btn,.source-btn{min-height:46px;padding:11px 15px;border-radius:12px;font-size:13px;line-height:1.35;white-space:normal;text-align:center}
+.filter-panel{padding:20px 22px}
+.filter-title span{font-size:14px}
+.filter-title button{min-height:40px;font-size:13px}
+.filter-controls label{gap:8px;font-size:13px;line-height:1.4}
+.filter-controls select{min-height:50px;border-radius:10px;font-size:14px}
+.filter-controls label>svg{bottom:17px}
+.scholar-meta span,.provider-line{font-size:12px;line-height:1.5}
+.scholar-body h3{font-size:21px;line-height:1.3}
+.year-status b,.year-status span,.category-pill,.status-pill{font-size:12px;line-height:1.4}
+.eligibility{font-size:14px;line-height:1.6}
+.checked-note,.deadline-note{font-size:12px;line-height:1.55}
+.ssc-card p{font-size:15px;line-height:1.6}
+.tool-card-heading h2{font-size:22px;line-height:1.35}
+.tool-card-heading p,.tool-help p{font-size:15px;line-height:1.6}
+.form-label,.tracker-form .form-label,.eligibility-controls .form-label,.smart-check-controls .form-label,.stage-select{font-size:15px;line-height:1.5}
+.form-label small,.tracker-form .form-label small,.eligibility-controls .form-label small,.smart-check-controls .form-label small{font-size:13px;line-height:1.5}
+.tool-tab,.guide-side-link{min-height:48px;font-size:14px}
+.guide-title-row h1{font-size:clamp(30px,4vw,42px);line-height:1.18}
+.guide-title-row p,.guide-card p{font-size:15px;line-height:1.6}
+.guide-card-heading h2{font-size:20px;line-height:1.35}
+.check-row,.step-row{min-height:52px;font-size:15px;line-height:1.55}
+.steps-list{gap:10px}
+.safety-note,.source-disclaimer{font-size:14px;line-height:1.6}
+.footer-top>p,.footer-nav button{font-size:13px}
+.footer-bottom{font-size:12px;line-height:1.5}
+
+/* Progressive disclosure keeps the first guide view focused on the next action. */
+.guide-extra{margin:0 0 18px;overflow:hidden;border:1px solid #514237;border-radius:14px;background:#211c18}
+.guide-extra>summary{display:flex;min-height:54px;align-items:center;justify-content:space-between;gap:12px;padding:14px 17px;color:#f3eee8;font-size:15px;font-weight:700;line-height:1.45;cursor:pointer;list-style:none}
+.guide-extra>summary::-webkit-details-marker{display:none}
+.guide-extra>summary svg{flex:none;color:#f0a16a;transition:transform .18s ease}
+.guide-extra[open]>summary svg{transform:rotate(180deg)}
+.guide-extra-content{padding:16px;border-top:1px solid #45382e}
+.guide-extra-content .guide-card{margin:0;border:0;padding:0;background:transparent;box-shadow:none}
+.guide-extra.correction-extra{padding:0}
+.guide-extra.correction-extra .correction-box{margin:0;border:0;border-top:1px solid #45382e;border-radius:0}
+:root[data-theme="light"] .guide-extra{border-color:#ded9ce;background:#fffdf9}
+:root[data-theme="light"] .guide-extra>summary{color:#243d2f}
+:root[data-theme="light"] .guide-extra>summary svg{color:#8a603e}
+:root[data-theme="light"] .guide-extra-content{border-color:#e8e3d9}
+:root[data-theme="light"] .guide-extra.correction-extra .correction-box{border-color:#e8e3d9}
+
+@media(max-width:700px){
+  .inner-page{padding-top:18px;padding-bottom:48px}
+  .inner-heading{padding:18px 0 22px}
+  .inner-heading h1{font-size:clamp(32px,9vw,40px)}
+  .inner-heading p,.ssc-hero p{font-size:16px;line-height:1.65}
+  .search-box{height:56px;margin-bottom:18px}
+  .portal-card{padding:17px;border-radius:15px}
+  .portal-card h3{font-size:20px}
+  .portal-card-main p{font-size:14px}
+  .portal-card-actions{gap:8px}
+  .portal-card-actions>*{min-height:48px;font-size:13px}
+  .filter-panel{padding:17px;border-radius:15px}
+  .filter-controls{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .filter-controls label{font-size:13px}
+  .filter-controls select{min-height:50px;font-size:15px}
+  .scholarship-grid,.ssc-grid{grid-template-columns:minmax(0,1fr);gap:14px}
+  .scholar-body{padding:18px}
+  .scholar-body h3{font-size:21px}
+  .scholar-actions>*{min-height:48px;font-size:13px}
+  .tool-layout{gap:14px}
+  .tool-card,.tracker-card{padding:18px;border-radius:16px}
+  .tool-tabs{gap:8px}
+  .tool-tab{font-size:13px}
+  .guide-title-row{align-items:flex-start;flex-direction:column;gap:12px;margin:14px 0 18px}
+  .guide-save-badge{align-self:flex-start}
+  .guide-layout{gap:14px}
+  .guide-side{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .side-progress{grid-column:1 / -1;padding:16px;border-radius:14px}
+  .guide-side-link{justify-content:flex-start;padding:10px 12px;font-size:13px}
+  .side-help{grid-column:1 / -1}
+  .guide-card{padding:18px;border-radius:15px}
+  .guide-card-heading h2{font-size:19px}
+  .guide-card-heading p,.guide-card p{font-size:15px;line-height:1.6}
+  .doc-checklist{gap:8px}
+  .check-row,.step-row{padding:13px;min-height:54px;font-size:15px}
+  .guide-bottom-actions{display:grid;grid-template-columns:1fr;gap:10px}
+  .guide-bottom-actions>*{width:100%;min-height:48px;justify-content:center}
+  .footer-top{align-items:flex-start;flex-wrap:wrap;gap:14px}
+  .footer-top>p{flex:1 1 100%;margin:0}
+  .footer-nav{width:100%;margin:0;flex-wrap:wrap;gap:8px 14px}
+  .footer-bottom{flex-direction:column;align-items:flex-start;gap:8px;font-size:12px}
+}
+@media(max-width:420px){
+  .filter-controls{grid-template-columns:minmax(0,1fr)}
+  .scholar-actions{flex-direction:column}
+  .guide-side{grid-template-columns:minmax(0,1fr)}
+  .guide-side-link{min-height:46px}
+  .guide-extra>summary{padding:13px 14px;font-size:14px}
+}
