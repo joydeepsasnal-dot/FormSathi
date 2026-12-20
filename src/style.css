@@ -631,3 +631,30 @@ body{font-size:16px;line-height:1.55}
   .checker-report-actions{flex-direction:column-reverse}
   .checker-report-actions>*{width:100%}
 }
+
+/* A slightly more compact type scale across the full site. */
+body{font-size:15px}
+.hero h1{font-size:clamp(46px,5.7vw,68px)}
+.inner-heading h1{font-size:clamp(32px,3.8vw,44px)}
+.section-heading-row h2{font-size:31px}
+.portal-band h2{font-size:34px}
+.hero-desc,.inner-heading p,.ssc-hero p{font-size:15px}
+.portal-card h3,.scholar-body h3,.ssc-card h2{font-size:19px}
+.tool-card-heading h2{font-size:20px}
+.guide-title-row h1{font-size:clamp(28px,3.7vw,38px)}
+.guide-card-heading h2{font-size:19px}
+.guide-card-heading p,.guide-card p,.check-row,.step-row{font-size:14px}
+.checker-heading h1{font-size:clamp(38px,5.5vw,56px)}
+.checker-list-title h2{font-size:31px}
+.checker-doc-card h4{font-size:15px}
+.checker-report-stat strong{font-size:24px}
+@media(max-width:700px){
+  .hero h1{font-size:clamp(40px,10vw,54px)}
+  .inner-heading h1{font-size:clamp(30px,8.5vw,38px)}
+  .section-heading-row h2{font-size:27px}
+  .portal-band h2{font-size:30px}
+  .portal-card h3,.scholar-body h3,.ssc-card h2{font-size:18px}
+  .guide-title-row h1{font-size:clamp(27px,8vw,35px)}
+  .checker-heading h1{font-size:clamp(36px,10vw,48px)}
+  .checker-list-title h2{font-size:27px}
+}
