@@ -195,8 +195,8 @@ const resultLabels: Record<ValidationStatus, [string, string]> = {
   passed: ['Passed', 'পাস'], warning: ['Warning', 'সতর্কতা'], failed: ['Failed', 'ব্যর্থ'], manual: ['Manual verification required', 'নিজে যাচাই দরকার'],
 }
 
-export default function DocumentChecker({ isBn, onBack, onOpenToolkit }: { isBn: boolean; onBack: () => void; onOpenToolkit: () => void }) {
-  const [applicationId, setApplicationId] = useState<ApplicationKind>('scholarship')
+export default function DocumentChecker({ isBn, onBack, onOpenToolkit, initialApplicationId = 'scholarship' }: { isBn: boolean; onBack: () => void; onOpenToolkit: () => void; initialApplicationId?: ApplicationKind }) {
+  const [applicationId, setApplicationId] = useState<ApplicationKind>(initialApplicationId)
   const [records, setRecords] = useState<Record<string, FileRecord>>({})
   const [expectedName, setExpectedName] = useState('')
   const [expectedDob, setExpectedDob] = useState('')
