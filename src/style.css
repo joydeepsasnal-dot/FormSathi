@@ -841,7 +841,7 @@ body{font-size:15px}
 :root[data-theme="dark"] .hero{background:radial-gradient(ellipse at 92% 7%,#5950a844,transparent 36%),linear-gradient(135deg,#18243a,#121b30 64%,#171a32);border-color:#303c5a;box-shadow:0 22px 65px #02061180}
 :root[data-theme="dark"] .hero .eyebrow,:root[data-theme="dark"] .inner-page .eyebrow,:root[data-theme="dark"] .ssc-hero .eyebrow{color:#aeeed0}
 :root[data-theme="dark"] .eyebrow-dot{background:#a9f3ce;box-shadow:0 0 0 4px #a9f3ce20}
-:root[data-theme="dark"] .hero h1,:root[data-theme="dark"] .hero h2,:root[data-theme="dark"] .inner-heading h1,:root[data-theme="dark"] .ssc-hero h1{color:#f5f6ff;font-family:'DM Sans',sans-serif;font-weight:650;letter-spacing:-.045em}
+:root[data-theme="dark"] .hero h1,:root[data-theme="dark"] .hero h2,:root[data-theme="dark"] .inner-heading h1,:root[data-theme="dark"] .ssc-hero h1{color:#f5f6ff;font-family:'Playfair Display',Georgia,serif;font-weight:500;letter-spacing:-.045em}
 :root[data-theme="dark"] .hero h1 em,:root[data-theme="dark"] .inner-heading h1 em,:root[data-theme="dark"] .ssc-hero h1 em{color:#9df3ca}
 :root[data-theme="dark"] .hero-desc,:root[data-theme="dark"] .inner-heading p,:root[data-theme="dark"] .ssc-hero p{color:#b8c2d8}
 :root[data-theme="dark"] .hero-art{background:radial-gradient(circle at 72% 25%,#e0fc81 0,#9ef5bd 30%,#70dcbf 67%,#7586e8 100%)}
@@ -953,7 +953,7 @@ body{font-size:15px}
 :root[data-theme="light"] .language-button,:root[data-theme="light"] .saved-button,:root[data-theme="light"] .appearance-button{background:#fff;border-color:#dce1ef;color:#2c3c5e}
 :root[data-theme="light"] .saved-button{background:#2d4270;border-color:#2d4270;color:#fff}
 :root[data-theme="light"] .hero{background:radial-gradient(ellipse at 90% 6%,#d3cef966,transparent 37%),linear-gradient(135deg,#fff,#eef0ff 74%,#e9f8f2);border:1px solid #dfe3f0;box-shadow:0 20px 55px #293a6812}
-:root[data-theme="light"] .hero h1,:root[data-theme="light"] .inner-heading h1,:root[data-theme="light"] .ssc-hero h1{font-family:'DM Sans',sans-serif;font-weight:650;letter-spacing:-.045em;color:#192540}
+:root[data-theme="light"] .hero h1,:root[data-theme="light"] .inner-heading h1,:root[data-theme="light"] .ssc-hero h1{font-family:'Playfair Display',Georgia,serif;font-weight:500;letter-spacing:-.045em;color:#192540}
 :root[data-theme="light"] .hero h1 em,:root[data-theme="light"] .inner-heading h1 em,:root[data-theme="light"] .ssc-hero h1 em{color:#5970b9}
 :root[data-theme="light"] .hero-desc,:root[data-theme="light"] .inner-heading p,:root[data-theme="light"] .ssc-hero p{color:#586782}
 :root[data-theme="light"] .hero-art{background:linear-gradient(140deg,#c9f5dd,#d8ee9c 48%,#c9c6ff)}
