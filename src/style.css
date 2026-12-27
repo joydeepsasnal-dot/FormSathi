@@ -1357,3 +1357,146 @@ body{font-size:15px}
 
 /* Keep the homepage search close to its supporting copy and aligned with the hero text. */
 @media(min-width:701px){.hero-desc{margin-bottom:14px}.hero-copy>.home-search{margin-top:0}}
+
+
+/* Compact spacing and type scale across every application screen. */
+:root{--layout-max:1100px;--card-radius:13px;--card-padding:16px;--grid-gap:14px;--section-gap:clamp(28px,4.2vw,52px)}
+body,.app-shell{font-size:14px}
+.hero{gap:36px;padding:38px 0 50px;min-height:450px}
+.hero h1{font-size:clamp(40px,5vw,58px);letter-spacing:-2px;margin:20px 0 14px}
+.inner-heading h1{font-size:clamp(32px,4.1vw,44px);margin:15px 0 8px}
+.hero-desc,.inner-heading p,.ssc-hero p{font-size:13px;line-height:1.6}
+.action-section{padding:28px 0 48px}
+.section-heading-row{margin-bottom:17px}
+.section-heading-row h2{font-size:26px}
+.section-heading-row p{font-size:12px}
+.hero-art{min-height:390px}
+.art-card{width:min(310px,74%);padding:17px 18px 14px}
+.action-card{min-height:132px;padding:14px}
+.action-icon{width:38px;height:38px;margin-bottom:13px}
+.action-card strong{font-size:13px}
+.action-card small{font-size:10px}
+.portal-band{gap:36px;padding:30px 34px;border-radius:18px}
+.portal-band h2{font-size:29px}
+.portal-band p,.scholar-callout p{font-size:12px}
+.portal-preview{padding:12px 10px;gap:8px}
+.scholar-callout{margin-top:42px;padding:24px 28px;gap:14px;border-radius:16px}
+.scholar-callout h2{font-size:25px}
+.inner-page{padding:24px 0 54px}
+.search-box{height:52px;margin-bottom:22px}
+.portal-list{gap:10px}
+.portal-card{gap:14px;padding:15px 16px;border-radius:12px}
+.portal-large-icon{width:43px;height:43px}
+.portal-card h3,.scholar-body h3,.ssc-card h2{font-size:17px}
+.portal-card-main p{font-size:9px}
+.filter-panel{padding:15px 16px;border-radius:12px}
+.filter-controls{gap:9px}
+.scholarship-grid{gap:12px}
+.scholar-art{height:102px;padding:12px}
+.scholar-body{padding:13px 15px}
+.scholar-body h3{margin:6px 0 9px}
+.eligibility{font-size:9px}
+.guide-title-row{padding:24px 0 18px}
+.guide-title-row h1{font-size:clamp(26px,3.2vw,34px)}
+.guide-layout{grid-template-columns:205px minmax(0,1fr);gap:18px}
+.guide-side{padding:14px}
+.guide-side-link{padding:9px 8px}
+.guide-content{gap:10px}
+.guide-card{padding:17px 18px;border-radius:12px}
+.guide-card-heading{gap:10px;margin-bottom:14px}
+.guide-card-heading h2{font-size:18px}
+.check-row{min-height:39px}
+.review-card{padding:32px}
+.review-card h2{font-size:27px}
+.tool-tabs{gap:6px;padding-bottom:14px}
+.tool-tab{padding:8px 11px}
+.tool-layout{gap:12px}
+.tool-card{padding:17px;border-radius:12px}
+.tool-card-heading{gap:9px;margin-bottom:14px}
+.tool-card-heading h2{font-size:17px}
+.dropzone{min-height:126px}
+.preview-empty{min-height:190px}
+.tool-options{gap:8px;margin-top:11px}
+.tool-run{margin-top:14px}
+.tracker-grid{gap:12px}
+.tracker-card{padding:16px;border-radius:12px}
+.tracker-list-heading{margin-bottom:12px}
+.tracker-entry{padding:11px;border-radius:9px}
+.checker-heading{margin:22px 0 24px}
+.checker-heading h1{font-size:clamp(34px,5vw,50px)}
+.checker-heading p{font-size:14px}
+.checker-panel{padding:18px;border-radius:13px;margin:12px 0}
+.checker-doc-card{padding:13px;border-radius:12px}
+.checker-preview{margin:14px 0;padding:14px;border-radius:12px}
+.checker-next-steps{margin-top:16px;padding:14px}
+.setup-heading{padding:26px 0 20px}
+.setup-heading h1{font-size:clamp(30px,4.5vw,42px)}
+.setup-dashboard-top{padding:14px}
+.setup-overview-card,.setup-final-summary{padding:15px}
+.setup-doc-grid{gap:9px}
+.setup-document-card{padding:12px;border-radius:10px}
+.setup-report-metric{min-height:64px;padding:9px}
+.setup-report-metric strong{font-size:20px}
+.ssc-hero{gap:17px;margin:27px auto 22px}
+.ssc-seal{width:70px;height:70px;border-radius:22px;font-size:23px}
+.ssc-hero h1{font-size:clamp(34px,4.6vw,46px)}
+.ssc-grid{gap:10px}
+.ssc-card{gap:11px;padding:15px;border-radius:12px}
+.ssc-card h2{font-size:18px}
+.ssc-card p{font-size:12px}
+.site-checker{gap:11px;padding:15px 13px}
+.site-checker-icon{width:36px;height:36px}
+.site-checker-intro h2{font-size:18px}
+.site-checker-intro p{font-size:13px}
+.site-checker-form input,.site-checker-form button{min-height:44px;font-size:13px}
+.footer-top{gap:22px;padding-top:20px;padding-bottom:20px}
+.footer-bottom{padding-top:10px;padding-bottom:12px}
+@media(max-width:920px){
+  .hero{gap:25px;padding-top:32px;padding-bottom:42px;min-height:420px}
+  .portal-band{gap:24px;padding:26px}
+  .guide-layout{grid-template-columns:190px minmax(0,1fr);gap:14px}
+}
+@media(max-width:700px){
+  .hero{min-height:0;padding:28px 0 38px;gap:18px}
+  .hero h1{font-size:clamp(36px,9.2vw,44px);letter-spacing:-1.5px;margin:17px 0 12px}
+  .inner-heading{padding:24px 0 20px}
+  .inner-heading h1{font-size:clamp(27px,7.4vw,34px)}
+  .hero-desc,.inner-heading p{font-size:12px}
+  .action-section{padding:24px 0 38px}
+  .section-heading-row h2{font-size:22px}
+  .portal-band{gap:16px;padding:20px 18px;border-radius:14px}
+  .portal-band h2{font-size:25px}
+  .scholar-callout{margin-top:28px;padding:18px 16px;gap:10px;border-radius:14px}
+  .scholar-callout h2{font-size:21px}
+  .portal-card{padding:13px 14px;gap:11px}
+  .portal-card h3,.scholar-body h3{font-size:16px}
+  .scholar-art{height:90px}
+  .scholar-body{padding:12px}
+  .guide-title-row{padding:19px 0 15px}
+  .guide-title-row h1{font-size:clamp(24px,7vw,30px)}
+  .guide-layout{grid-template-columns:minmax(0,1fr);gap:10px}
+  .guide-card,.tool-card,.tracker-card,.filter-panel{padding:14px}
+  .guide-card-heading h2,.tool-card-heading h2{font-size:16px}
+  .review-card{padding:25px 15px}
+  .tool-layout{gap:10px}
+  .checker-heading{margin:18px 0 20px}
+  .checker-heading h1{font-size:clamp(32px,8.5vw,40px)}
+  .checker-heading p{font-size:13px}
+  .checker-panel{padding:14px}
+  .setup-heading{padding:20px 0 16px}
+  .setup-heading h1{font-size:clamp(28px,7.5vw,34px)}
+  .setup-overview-card,.setup-final-summary{padding:13px}
+  .setup-document-card{padding:11px}
+  .ssc-hero{gap:12px;margin:22px 0 18px}
+  .ssc-seal{width:50px;height:50px;border-radius:15px;font-size:17px}
+  .ssc-hero h1{font-size:clamp(30px,8vw,38px)}
+  .ssc-card{padding:13px}
+  .site-checker{padding:13px 12px}
+  .footer-top{gap:16px}
+}
+@media(max-width:390px){
+  .hero h1{font-size:clamp(34px,9vw,39px)}
+  .portal-band{padding:17px 15px}
+  .scholar-callout{padding:16px 13px}
+  .tool-card,.guide-card,.tracker-card,.filter-panel{padding:12px}
+}
