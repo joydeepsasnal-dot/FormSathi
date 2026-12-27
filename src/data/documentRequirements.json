@@ -1,0 +1,205 @@
+{
+  "guidance": {
+    "photo": {
+      "why": "A provider may use it to identify the applicant when a photo is requested.",
+      "whyBn": "ছবি চাওয়া হলে আবেদনকারীকে শনাক্ত করতে প্রদানকারী এটি ব্যবহার করতে পারে।",
+      "how": "Take a recent photo or ask a photo studio for a digital copy. Follow the provider's current instructions.",
+      "howBn": "সাম্প্রতিক ছবি তুলুন বা স্টুডিও থেকে ডিজিটাল কপি নিন। প্রদানকারীর বর্তমান নির্দেশনা মানুন।",
+      "prepare": "Keep the face clear, avoid glare, and check the exact dimensions and background in the official notice.",
+      "prepareBn": "মুখ স্পষ্ট রাখুন, আলো প্রতিফলন এড়ান, এবং সরকারি বিজ্ঞপ্তিতে সঠিক মাপ ও পটভূমি দেখুন।"
+    },
+    "marksheet": {
+      "why": "It can help a provider confirm education details when the application asks for them.",
+      "whyBn": "আবেদনে চাইলে শিক্ষার তথ্য যাচাই করতে এটি সাহায্য করতে পারে।",
+      "how": "Download it from your school, college, or board portal, or ask the institution for a copy.",
+      "howBn": "স্কুল, কলেজ বা বোর্ডের পোর্টাল থেকে ডাউনলোড করুন, অথবা প্রতিষ্ঠানের কাছে কপি চান।",
+      "prepare": "Include the pages requested and keep names, marks, and dates readable.",
+      "prepareBn": "চাওয়া পাতাগুলি দিন এবং নাম, নম্বর ও তারিখ পড়ার মতো রাখুন।"
+    },
+    "income": {
+      "why": "Some scholarship components use income information; many applications do not.",
+      "whyBn": "কিছু বৃত্তিতে আয়ের তথ্য লাগে; অনেক আবেদনে লাগে না।",
+      "how": "If the notice asks for one, follow the issuing authority named by your state or provider.",
+      "howBn": "বিজ্ঞপ্তিতে চাইলে রাজ্য বা প্রদানকারীর উল্লেখ করা কর্তৃপক্ষের কাছ থেকে নিন।",
+      "prepare": "Check the certificate year, issuer, and any validity wording in the official notice.",
+      "prepareBn": "সরকারি বিজ্ঞপ্তিতে শংসাপত্রের বছর, প্রদানকারী ও মেয়াদের নির্দেশ দেখুন।"
+    },
+    "bank": {
+      "why": "A provider may ask for account proof when it needs to pay a benefit or scholarship.",
+      "whyBn": "সুবিধা বা বৃত্তির টাকা পাঠাতে প্রদানকারী অ্যাকাউন্টের প্রমাণ চাইতে পারে।",
+      "how": "Use the account document or bank record specifically named by the provider.",
+      "howBn": "প্রদানকারী যে অ্যাকাউন্টের নথি বা ব্যাঙ্ক রেকর্ড চেয়েছে সেটিই ব্যবহার করুন।",
+      "prepare": "Check the account holder name and requested details. Do not share full account numbers here.",
+      "prepareBn": "অ্যাকাউন্টধারীর নাম ও চাওয়া তথ্য মিলিয়ে নিন। এখানে সম্পূর্ণ অ্যাকাউন্ট নম্বর দেবেন না।"
+    },
+    "identity": {
+      "why": "An application may need an accepted identity record to match the applicant.",
+      "whyBn": "আবেদনকারীর পরিচয় মেলাতে গ্রহণযোগ্য পরিচয় নথি লাগতে পারে।",
+      "how": "Check the official list of accepted identity documents for the exact application.",
+      "howBn": "সঠিক আবেদনের জন্য গ্রহণযোগ্য পরিচয় নথির সরকারি তালিকা দেখুন।",
+      "prepare": "Keep the document readable and enter identity numbers only on the official portal.",
+      "prepareBn": "নথি পড়ার মতো রাখুন এবং পরিচয় নম্বর শুধু সরকারি পোর্টালেই লিখুন।"
+    },
+    "caste": {
+      "why": "A category certificate may apply only when a scheme or benefit asks for it.",
+      "whyBn": "যোজনা বা সুবিধায় চাইলে তবেই শ্রেণির শংসাপত্র প্রযোজ্য হতে পারে।",
+      "how": "Follow the issuing authority and certificate type stated in the official notice.",
+      "howBn": "সরকারি বিজ্ঞপ্তিতে বলা প্রদানকারী কর্তৃপক্ষ ও শংসাপত্রের ধরন মানুন।",
+      "prepare": "Check the name, category, issuing authority, and any notice-specific date rule.",
+      "prepareBn": "নাম, শ্রেণি, প্রদানকারী কর্তৃপক্ষ এবং বিজ্ঞপ্তির তারিখের নিয়ম দেখুন।"
+    },
+    "address": {
+      "why": "Some providers request proof of current or permanent address.",
+      "whyBn": "কিছু প্রদানকারী বর্তমান বা স্থায়ী ঠিকানার প্রমাণ চায়।",
+      "how": "Use only a document type that the specific provider accepts.",
+      "howBn": "নির্দিষ্ট প্রদানকারী যে নথির ধরন গ্রহণ করে শুধু সেটিই ব্যবহার করুন।",
+      "prepare": "Check that the address and applicant details are legible and match the form.",
+      "prepareBn": "ঠিকানা ও আবেদনকারীর তথ্য স্পষ্ট এবং ফর্মের সঙ্গে মিল আছে কি না দেখুন।"
+    },
+    "supporting": {
+      "why": "A supporting certificate is relevant only when the application notice names it.",
+      "whyBn": "আবেদনের বিজ্ঞপ্তিতে উল্লেখ থাকলেই সহায়ক শংসাপত্র প্রযোজ্য।",
+      "how": "Request the named certificate from the authority or institution that issues it.",
+      "howBn": "যে কর্তৃপক্ষ বা প্রতিষ্ঠান শংসাপত্র দেয়, তাদের কাছ থেকে সেটি নিন।",
+      "prepare": "Match the certificate type and issue date to the current notice.",
+      "prepareBn": "শংসাপত্রের ধরন ও ইস্যুর তারিখ বর্তমান বিজ্ঞপ্তির সঙ্গে মিলিয়ে নিন।"
+    },
+    "class10": {
+      "why": "An institution may ask for it to confirm school records or date of birth.",
+      "whyBn": "স্কুলের তথ্য বা জন্মতারিখ যাচাই করতে প্রতিষ্ঠান এটি চাইতে পারে।",
+      "how": "Get a copy from your school or the relevant board portal.",
+      "howBn": "স্কুল বা সংশ্লিষ্ট বোর্ডের পোর্টাল থেকে কপি নিন।",
+      "prepare": "Keep the requested certificate or marksheet pages clear and complete.",
+      "prepareBn": "চাওয়া শংসাপত্র বা নম্বরপত্রের পাতা স্পষ্ট ও সম্পূর্ণ রাখুন।"
+    },
+    "class12": {
+      "why": "An institution may need it to assess the qualification used for admission.",
+      "whyBn": "ভর্তির যোগ্যতা যাচাই করতে প্রতিষ্ঠান এটি চাইতে পারে।",
+      "how": "Download a copy from your school or board, or request one from the institution.",
+      "howBn": "স্কুল বা বোর্ড থেকে ডাউনলোড করুন, অথবা প্রতিষ্ঠানের কাছে কপি চান।",
+      "prepare": "Check all requested pages, subject details, and the applicant name.",
+      "prepareBn": "চাওয়া সব পাতা, বিষয়ের তথ্য ও আবেদনকারীর নাম দেখুন।"
+    },
+    "transfer": {
+      "why": "A college may request transfer or leaving records during a specific admission stage.",
+      "whyBn": "ভর্তির নির্দিষ্ট পর্যায়ে কলেজ ট্রান্সফার বা ছাড়ার নথি চাইতে পারে।",
+      "how": "Request the record from your current or previous institution if the notice asks for it.",
+      "howBn": "বিজ্ঞপ্তিতে চাইলে বর্তমান বা আগের প্রতিষ্ঠানের কাছে নথিটি চান।",
+      "prepare": "Ask whether a digital copy is accepted or the original is needed later.",
+      "prepareBn": "ডিজিটাল কপি গ্রহণযোগ্য কি না বা পরে মূল কপি লাগবে কি না জেনে নিন।"
+    },
+    "category": {
+      "why": "A reservation or category claim may need supporting evidence under the notice.",
+      "whyBn": "বিজ্ঞপ্তি অনুযায়ী সংরক্ষণ বা শ্রেণির দাবিতে প্রমাণ লাগতে পারে।",
+      "how": "Use the certificate and issuing authority specified by the provider.",
+      "howBn": "প্রদানকারী যে শংসাপত্র ও কর্তৃপক্ষ নির্দিষ্ট করেছে সেটিই ব্যবহার করুন।",
+      "prepare": "Confirm the category, dates, and format against the current notice.",
+      "prepareBn": "বর্তমান বিজ্ঞপ্তির সঙ্গে শ্রেণি, তারিখ ও ফরম্যাট মিলিয়ে নিন।"
+    },
+    "signature": {
+      "why": "An exam provider may ask for a signature image to match its application record.",
+      "whyBn": "আবেদনের তথ্যের সঙ্গে মেলাতে পরীক্ষা প্রদানকারী স্বাক্ষরের ছবি চাইতে পারে।",
+      "how": "Sign on clean paper and scan or photograph it if the notice asks for an upload.",
+      "howBn": "বিজ্ঞপ্তিতে আপলোড চাইলে পরিষ্কার কাগজে স্বাক্ষর করে স্ক্যান বা ছবি তুলুন।",
+      "prepare": "Use your own clear signature and follow the exact dimensions in the exam notice.",
+      "prepareBn": "নিজের স্পষ্ট স্বাক্ষর দিন এবং পরীক্ষার বিজ্ঞপ্তির সঠিক মাপ মানুন।"
+    },
+    "qualification": {
+      "why": "An exam may require evidence of the qualification stated in its eligibility notice.",
+      "whyBn": "যোগ্যতার বিজ্ঞপ্তিতে বলা শিক্ষাগত যোগ্যতার প্রমাণ পরীক্ষায় লাগতে পারে।",
+      "how": "Use the marksheet or certificate named by the exam authority.",
+      "howBn": "পরীক্ষা কর্তৃপক্ষ যে নম্বরপত্র বা শংসাপত্র বলেছে সেটি ব্যবহার করুন।",
+      "prepare": "Check the exam's qualification cutoff date and keep the evidence readable.",
+      "prepareBn": "পরীক্ষার যোগ্যতার নির্ধারিত তারিখ দেখুন এবং প্রমাণ পড়ার মতো রাখুন।"
+    },
+    "resume": {
+      "why": "An employer may request a resume to review your education and experience.",
+      "whyBn": "শিক্ষা ও অভিজ্ঞতা দেখতে নিয়োগকর্তা রিজিউমে চাইতে পারে।",
+      "how": "Prepare your own current resume and use the file type requested in the vacancy notice.",
+      "howBn": "নিজের হালনাগাদ রিজিউমে তৈরি করুন এবং চাকরির বিজ্ঞপ্তিতে চাওয়া ফাইল দিন।",
+      "prepare": "Check contact details and dates, and remove information the employer does not need.",
+      "prepareBn": "যোগাযোগের তথ্য ও তারিখ দেখুন, অপ্রয়োজনীয় তথ্য বাদ দিন।"
+    },
+    "education": {
+      "why": "An employer may request education records relevant to a role.",
+      "whyBn": "পদের সঙ্গে সম্পর্কিত শিক্ষার নথি নিয়োগকর্তা চাইতে পারে।",
+      "how": "Get certificates or marksheets from your school, college, or board.",
+      "howBn": "স্কুল, কলেজ বা বোর্ড থেকে শংসাপত্র বা নম্বরপত্র নিন।",
+      "prepare": "Include only the records named in the vacancy notice and keep them readable.",
+      "prepareBn": "চাকরির বিজ্ঞপ্তিতে উল্লেখিত নথিই দিন এবং পড়ার মতো রাখুন।"
+    },
+    "experience": {
+      "why": "Experience evidence matters only when the vacancy notice asks for it.",
+      "whyBn": "চাকরির বিজ্ঞপ্তিতে চাইলে তবেই অভিজ্ঞতার প্রমাণ দরকার।",
+      "how": "Ask the former employer for a role or experience letter if required.",
+      "howBn": "প্রয়োজন হলে আগের নিয়োগকর্তার কাছ থেকে কাজ বা অভিজ্ঞতার চিঠি চান।",
+      "prepare": "Check the role and dates; share it only through a verified employer channel.",
+      "prepareBn": "পদ ও তারিখ দেখুন; যাচাই করা নিয়োগ চ্যানেলেই শেয়ার করুন।"
+    }
+  },
+  "applications": [
+    {
+      "id": "scholarship",
+      "label": "Scholarship application",
+      "labelBn": "বৃত্তির আবেদন",
+      "description": "A general starting guide for scholarship applications.",
+      "descriptionBn": "বৃত্তির আবেদনের জন্য একটি সাধারণ প্রাথমিক নির্দেশিকা।",
+      "overview": "Use this setup to organise your preparation. The exact documents depend on the scholarship and academic year.",
+      "overviewBn": "প্রস্তুতি গুছিয়ে নিতে এই সেটআপ ব্যবহার করুন। সঠিক নথি বৃত্তি ও শিক্ষাবর্ষ অনুযায়ী বদলায়।",
+      "eligibility": "Eligibility is scheme-specific. Confirm marks, income, course, category, and dates in the current official notice.",
+      "eligibilityBn": "যোগ্যতা যোজনাভিত্তিক। বর্তমান সরকারি বিজ্ঞপ্তিতে নম্বর, আয়, কোর্স, শ্রেণি ও তারিখ যাচাই করুন।",
+      "sourceNote": "This is a common starter list, not an official requirement list. Confirm every item in the exact scholarship notice.",
+      "sourceNoteBn": "এটি সাধারণ প্রাথমিক তালিকা, সরকারি বাধ্যতামূলক তালিকা নয়। নির্দিষ্ট বৃত্তির বিজ্ঞপ্তিতে প্রতিটি বিষয় যাচাই করুন।",
+      "officialSource": { "label": "National Scholarship Portal · student page", "labelBn": "National Scholarship Portal · শিক্ষার্থী পৃষ্ঠা", "url": "https://scholarships.gov.in/Students" },
+      "documents": [
+        { "id": "photo", "label": "Recent photograph", "labelBn": "সাম্প্রতিক ছবি", "hint": "Use the size and background required by the official form.", "hintBn": "সরকারি ফর্মে চাওয়া মাপ ও পটভূমি ব্যবহার করুন।", "guidanceId": "photo", "common": true },
+        { "id": "marksheet", "label": "Latest marksheet", "labelBn": "সর্বশেষ নম্বরপত্র", "hint": "Keep all pages and marks clearly visible.", "hintBn": "সব পাতা ও নম্বর স্পষ্ট রাখুন।", "guidanceId": "marksheet", "common": true },
+        { "id": "income", "label": "Income certificate", "labelBn": "আয়ের শংসাপত্র", "hint": "Check the issuing authority and date rules in the notice.", "hintBn": "বিজ্ঞপ্তিতে প্রদানকারী কর্তৃপক্ষ ও তারিখের নিয়ম দেখুন।", "guidanceId": "income", "common": true },
+        { "id": "bank", "label": "Bank account proof", "labelBn": "ব্যাঙ্ক অ্যাকাউন্টের প্রমাণ", "hint": "Use a record named by the scholarship provider.", "hintBn": "বৃত্তি প্রদানকারী যে নথি বলেছে সেটি ব্যবহার করুন।", "guidanceId": "bank", "common": true },
+        { "id": "identity", "label": "Identity or address proof", "labelBn": "পরিচয় বা ঠিকানার প্রমাণ", "hint": "The accepted proof depends on the scholarship.", "hintBn": "কোন প্রমাণ গ্রহণযোগ্য তা বৃত্তির নিয়মে দেখুন।", "guidanceId": "identity", "common": true },
+        { "id": "caste", "label": "Category certificate", "labelBn": "শ্রেণির শংসাপত্র", "hint": "Prepare only if the scheme asks for it.", "hintBn": "যোজনায় চাইলে তবেই প্রস্তুত করুন।", "guidanceId": "caste", "common": false }
+      ]
+    },
+    {
+      "id": "government", "label": "Government service or scheme", "labelBn": "সরকারি পরিষেবা বা যোজনা", "description": "A general preparation list for a government application.", "descriptionBn": "সরকারি আবেদনের প্রস্তুতির সাধারণ তালিকা।", "overview": "Choose a specific service in the official portal before relying on any document list.", "overviewBn": "নথির তালিকার উপর নির্ভর করার আগে সরকারি পোর্টালে নির্দিষ্ট পরিষেবা বেছে নিন।", "eligibility": "Eligibility and documents are service-specific. Read the current provider notice; this general setup does not decide eligibility.", "eligibilityBn": "যোগ্যতা ও নথি পরিষেবাভিত্তিক। বর্তমান সরকারি বিজ্ঞপ্তি পড়ুন; এই সাধারণ সেটআপ যোগ্যতা নির্ধারণ করে না।", "sourceNote": "This is a general starter list. A service may need fewer, different, or no listed items.", "sourceNoteBn": "এটি সাধারণ প্রাথমিক তালিকা। পরিষেবায় কম, ভিন্ন বা তালিকাভুক্ত নয় এমন নথি লাগতে পারে।", "officialSource": null,
+      "documents": [
+        { "id": "identity", "label": "Identity proof", "labelBn": "পরিচয়পত্র", "hint": "Use only a proof accepted by the selected service.", "hintBn": "নির্বাচিত পরিষেবায় গ্রহণযোগ্য পরিচয়পত্র দিন।", "guidanceId": "identity", "common": true },
+        { "id": "address", "label": "Address proof", "labelBn": "ঠিকানার প্রমাণ", "hint": "Check whether the form asks for current or permanent address proof.", "hintBn": "বর্তমান না স্থায়ী ঠিকানার প্রমাণ লাগবে তা দেখুন।", "guidanceId": "address", "common": true },
+        { "id": "photo", "label": "Photograph", "labelBn": "ছবি", "hint": "Match the official size and file instructions.", "hintBn": "সরকারি মাপ ও ফাইল নির্দেশনা মেনে চলুন।", "guidanceId": "photo", "common": true },
+        { "id": "bank", "label": "Bank details or proof", "labelBn": "ব্যাঙ্কের তথ্য বা প্রমাণ", "hint": "Only include this when the service asks for it.", "hintBn": "পরিষেবায় চাইলে তবেই দিন।", "guidanceId": "bank", "common": false },
+        { "id": "supporting", "label": "Supporting certificate", "labelBn": "সহায়ক শংসাপত্র", "hint": "Add the certificate named in the official application.", "hintBn": "সরকারি আবেদনে যে শংসাপত্র চেয়েছে সেটি দিন।", "guidanceId": "supporting", "common": false }
+      ]
+    },
+    {
+      "id": "college", "label": "College admission", "labelBn": "কলেজে ভর্তি", "description": "A general checklist for preparing admission documents.", "descriptionBn": "ভর্তির নথি তৈরির একটি সাধারণ তালিকা।", "overview": "Admission rounds and institutions can request different records. Check the college's own current instructions.", "overviewBn": "ভর্তি পর্ব ও প্রতিষ্ঠান অনুযায়ী নথি বদলাতে পারে। কলেজের বর্তমান নির্দেশনা দেখুন।", "eligibility": "Course, institution, and admission round determine eligibility. Confirm the current prospectus and notices.", "eligibilityBn": "কোর্স, প্রতিষ্ঠান ও ভর্তি পর্ব অনুযায়ী যোগ্যতা বদলায়। বর্তমান প্রসপেক্টাস ও বিজ্ঞপ্তি যাচাই করুন।", "sourceNote": "These are common preparation categories, not verified requirements for a particular college.", "sourceNoteBn": "এগুলি সাধারণ প্রস্তুতির বিভাগ, নির্দিষ্ট কলেজের যাচাই করা বাধ্যতামূলক নথি নয়।", "officialSource": null,
+      "documents": [
+        { "id": "class10", "label": "Class 10 marksheet or certificate", "labelBn": "দশম শ্রেণির নম্বরপত্র বা শংসাপত্র", "hint": "Keep the name and date of birth readable.", "hintBn": "নাম ও জন্মতারিখ পড়ার মতো রাখুন।", "guidanceId": "class10", "common": true },
+        { "id": "class12", "label": "Latest qualifying marksheet", "labelBn": "সর্বশেষ যোগ্যতার নম্বরপত্র", "hint": "Include every page requested by the college.", "hintBn": "কলেজে চাওয়া প্রতিটি পাতা দিন।", "guidanceId": "class12", "common": true },
+        { "id": "photo", "label": "Recent photograph", "labelBn": "সাম্প্রতিক ছবি", "hint": "Use the current admission instructions for dimensions.", "hintBn": "বর্তমান ভর্তি নির্দেশনার মাপ ব্যবহার করুন।", "guidanceId": "photo", "common": true },
+        { "id": "transfer", "label": "Transfer or school leaving certificate", "labelBn": "ট্রান্সফার বা স্কুল ছাড়ার শংসাপত্র", "hint": "Check whether the college needs the original at a later stage.", "hintBn": "পরে মূল কপি লাগবে কি না কলেজে দেখুন।", "guidanceId": "transfer", "common": false },
+        { "id": "category", "label": "Category or reservation certificate", "labelBn": "শ্রেণি বা সংরক্ষণ শংসাপত্র", "hint": "Prepare only if you claim the relevant category.", "hintBn": "সেই শ্রেণিতে সুবিধা চাইলে তবেই প্রস্তুত করুন।", "guidanceId": "category", "common": false }
+      ]
+    },
+    {
+      "id": "examination", "label": "Examination application", "labelBn": "পরীক্ষার আবেদন", "description": "A general preparation list for an examination form.", "descriptionBn": "পরীক্ষার ফর্মের জন্য সাধারণ প্রস্তুতির তালিকা।", "overview": "Exam authorities set their own photo, signature, eligibility, and upload rules. Select the exact exam notice.", "overviewBn": "পরীক্ষা কর্তৃপক্ষ নিজস্ব ছবি, স্বাক্ষর, যোগ্যতা ও আপলোডের নিয়ম নির্ধারণ করে। নির্দিষ্ট বিজ্ঞপ্তি বেছে নিন।", "eligibility": "Eligibility depends on the exam, post, and notice. This setup does not verify age, education, category, or exam rules.", "eligibilityBn": "যোগ্যতা পরীক্ষা, পদ ও বিজ্ঞপ্তি অনুযায়ী বদলায়। এই সেটআপ বয়স, শিক্ষা, শ্রেণি বা পরীক্ষার নিয়ম যাচাই করে না।", "sourceNote": "Check the exact exam notice before treating any item as mandatory.", "sourceNoteBn": "কোনো নথিকে বাধ্যতামূলক ধরার আগে নির্দিষ্ট পরীক্ষার বিজ্ঞপ্তি দেখুন।", "officialSource": null,
+      "documents": [
+        { "id": "photo", "label": "Recent photograph", "labelBn": "সাম্প্রতিক ছবি", "hint": "Follow the exam notice for file size and dimensions.", "hintBn": "ফাইলের মাপ ও সাইজের জন্য পরীক্ষার বিজ্ঞপ্তি দেখুন।", "guidanceId": "photo", "common": true },
+        { "id": "signature", "label": "Scanned signature", "labelBn": "স্ক্যান করা স্বাক্ষর", "hint": "Use a clear image of your own signature.", "hintBn": "নিজের স্বাক্ষরের স্পষ্ট ছবি ব্যবহার করুন।", "guidanceId": "signature", "common": true },
+        { "id": "identity", "label": "Identity proof", "labelBn": "পরিচয়পত্র", "hint": "Check which identity documents the exam accepts.", "hintBn": "পরীক্ষায় কোন পরিচয়পত্র গ্রহণযোগ্য দেখুন।", "guidanceId": "identity", "common": true },
+        { "id": "qualification", "label": "Qualification certificate or marksheet", "labelBn": "যোগ্যতার শংসাপত্র বা নম্বরপত্র", "hint": "Use the qualification named in the eligibility notice.", "hintBn": "যোগ্যতার বিজ্ঞপ্তিতে উল্লেখিত নথি দিন।", "guidanceId": "qualification", "common": true },
+        { "id": "category", "label": "Category or disability certificate", "labelBn": "শ্রেণি বা প্রতিবন্ধিতার শংসাপত্র", "hint": "Prepare only if you claim the relevant benefit.", "hintBn": "সংশ্লিষ্ট সুবিধা দাবি করলে তবেই প্রস্তুত করুন।", "guidanceId": "category", "common": false }
+      ]
+    },
+    {
+      "id": "employment", "label": "Job application", "labelBn": "চাকরির আবেদন", "description": "A general preparation list for job application files.", "descriptionBn": "চাকরির আবেদনের ফাইল তৈরির সাধারণ তালিকা।", "overview": "Use the vacancy notice from the verified employer as the source of document and submission rules.", "overviewBn": "নথি ও জমার নিয়মের জন্য যাচাই করা নিয়োগকর্তার চাকরির বিজ্ঞপ্তি দেখুন।", "eligibility": "Role criteria are set by the employer. Read the current vacancy notice and verify the application channel.", "eligibilityBn": "পদের যোগ্যতা নিয়োগকর্তা নির্ধারণ করে। বর্তমান চাকরির বিজ্ঞপ্তি পড়ুন এবং আবেদন চ্যানেল যাচাই করুন।", "sourceNote": "These are common preparation categories. The employer's vacancy notice is final.", "sourceNoteBn": "এগুলি সাধারণ প্রস্তুতির বিভাগ। নিয়োগকর্তার চাকরির বিজ্ঞপ্তিই চূড়ান্ত।", "officialSource": null,
+      "documents": [
+        { "id": "resume", "label": "Resume or CV", "labelBn": "রিজিউমে বা CV", "hint": "Check whether the employer requests PDF or another format.", "hintBn": "নিয়োগকর্তা PDF না অন্য ফরম্যাট চেয়েছে দেখুন।", "guidanceId": "resume", "common": true },
+        { "id": "photo", "label": "Photograph", "labelBn": "ছবি", "hint": "Add one only when requested by the employer.", "hintBn": "নিয়োগকর্তা চাইলে দিন।", "guidanceId": "photo", "common": false },
+        { "id": "education", "label": "Education certificates", "labelBn": "শিক্ষাগত শংসাপত্র", "hint": "Prepare the certificates relevant to the role.", "hintBn": "পদের সঙ্গে সম্পর্কিত শংসাপত্র তৈরি রাখুন।", "guidanceId": "education", "common": true },
+        { "id": "identity", "label": "Identity proof", "labelBn": "পরিচয়পত্র", "hint": "Share it through the employer's verified application channel.", "hintBn": "যাচাই করা নিয়োগ চ্যানেলেই দিন।", "guidanceId": "identity", "common": true },
+        { "id": "experience", "label": "Experience proof", "labelBn": "অভিজ্ঞতার প্রমাণ", "hint": "Prepare only if the job notice asks for it.", "hintBn": "চাকরির বিজ্ঞপ্তিতে চাইলে তবেই প্রস্তুত করুন।", "guidanceId": "experience", "common": false }
+      ]
+    }
+  ]
+}
+
