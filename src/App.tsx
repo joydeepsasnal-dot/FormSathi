@@ -461,8 +461,8 @@ function App() {
     const scholarshipHits = scholarships.filter(s => `${s.id} ${s.title} ${s.provider} ${s.category} ${s.state}`.toLowerCase().includes(q)).map(s => ({ kind: 'scholarship' as const, id: s.id, label: s.title, detail: `${s.category} · ${s.year}` }))
     return [...portalHits, ...scholarshipHits].slice(0, 5)
   })()
-  const readyToolkit = (file?: File) => { if (file) { setPhotoFile(file); setFormat('image/jpeg'); setTargetKb('100'); setToolMode('compress') }; setToolkitReturnPage(selectedPortal ? 'portal-detail' : 'guide'); go('toolkit') }
-  const openSetupToolkit = (file?: File) => { if (file) { setPhotoFile(file); setFormat('image/jpeg'); setTargetKb('100') }; setToolMode('compress'); setOutputBlob(null); setToolkitReturnPage('setup'); go('toolkit') }
+  const readyToolkit = (file?: File) => { setPhotoFile(file || null); setToolFiles([]); setOutputBlob(null); setFormat('image/jpeg'); setTargetKb('100'); setToolMode('compress'); setToolkitReturnPage(selectedPortal ? 'portal-detail' : 'guide'); go('toolkit') }
+  const openSetupToolkit = (file?: File) => { setPhotoFile(file || null); setToolFiles([]); if (file) { setFormat('image/jpeg'); setTargetKb('100') }; setToolMode('compress'); setOutputBlob(null); setToolkitReturnPage('setup'); go('toolkit') }
   const routeHomeSearch = (hit?: { kind: 'portal' | 'scholarship'; id: string }) => {
     const target = hit || homeHits[0]
     if (target?.kind === 'scholarship') { openGuide(target.id); setShowHomeResults(false); return }
