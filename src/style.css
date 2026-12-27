@@ -1354,3 +1354,6 @@ body{font-size:15px}
 .checker-heading h1{font-size:clamp(36px,5.2vw,52px)}
 @media(max-width:700px){.hero h1{font-size:clamp(38px,10vw,48px)}.inner-heading h1{font-size:clamp(29px,8vw,36px)}.section-heading-row h2{font-size:24px}.portal-band h2{font-size:28px}.portal-card h3,.scholar-body h3,.ssc-card h2{font-size:17px}.guide-title-row h1{font-size:clamp(26px,7.5vw,33px)}.checker-heading h1{font-size:clamp(34px,9vw,44px)}}
 
+
+/* Keep the homepage search close to its supporting copy and aligned with the hero text. */
+@media(min-width:701px){.hero-desc{margin-bottom:14px}.hero-copy>.home-search{margin-top:0}}
