@@ -6,6 +6,15 @@ type ChecklistStatus = 'available' | 'missing' | 'updating' | 'review'
 type ValidationStatus = 'passed' | 'warning' | 'failed' | 'manual'
 type FieldCheck = { name: boolean | null; dateOfBirth: boolean | null; readableText: boolean }
 type ValidationResult = { status: ValidationStatus; reason: string; fix: string; pageCount?: number; dimensions?: string; blurScore?: number }
+export type DocumentReadiness = {
+  applicationId: ApplicationKind
+  starterCount: number
+  availableCount: number
+  missingCount: number
+  correctionCount: number
+  manualCount: number
+  inspectedCount: number
+}
 type FileRecord = {
   file: File
   previewUrl: string
@@ -22,7 +31,6 @@ type TesseractWorker = { recognize: (source: CanvasImageSource) => Promise<{ dat
 type TesseractApi = { createWorker: (language: string, oem?: number, options?: Record<string, unknown>) => Promise<TesseractWorker> }
 declare global { interface Window { Tesseract?: TesseractApi } }
 
-const maxUploadBytes = 10 * 1024 * 1024
 const allowedExtensions = new Set(['pdf', 'jpg', 'jpeg', 'png'])
 const tr = (isBn: boolean, en: string, bn: string) => isBn ? bn : en
 
@@ -119,7 +127,7 @@ function analyseFieldResult(base: ValidationResult, fieldCheck: FieldCheck, expe
 
 async function inspectFile(file: File, requirement: DocumentRequirement, expectedName: string, expectedDob: string): Promise<{ result: ValidationResult; fieldCheck: FieldCheck }> {
   if (file.size === 0) return { result: makeResult('failed', 'This file is empty (0 bytes).', 'Choose the original document again and confirm it opens on your device.'), fieldCheck: { name: null, dateOfBirth: null, readableText: false } }
-  if (file.size > Math.min(requirement.maxMb * 1024 * 1024, maxUploadBytes)) return { result: makeResult('failed', `The file is larger than the ${requirement.maxMb} MB limit.`, 'Use the Document tools to reduce the file size, then replace it.'), fieldCheck: { name: null, dateOfBirth: null, readableText: false } }
+  if (file.size > requirement.checkerMaxMb * 1024 * 1024) return { result: makeResult('failed', `The file is larger than FormSathi's ${requirement.checkerMaxMb} MB checker limit.`, 'Use the Document tools to reduce the file size, then replace it. The provider may have a different upload limit.'), fieldCheck: { name: null, dateOfBirth: null, readableText: false } }
   const ext = fileExtension(file.name)
   if (!allowedExtensions.has(ext)) return { result: makeResult('failed', 'This file format is not supported.', 'Choose a PDF, JPG, JPEG or PNG file.'), fieldCheck: { name: null, dateOfBirth: null, readableText: false } }
   const bytes = new Uint8Array(await file.slice(0, 16).arrayBuffer())
@@ -195,7 +203,7 @@ const resultLabels: Record<ValidationStatus, [string, string]> = {
   passed: ['Passed', 'পাস'], warning: ['Warning', 'সতর্কতা'], failed: ['Failed', 'ব্যর্থ'], manual: ['Manual verification required', 'নিজে যাচাই দরকার'],
 }
 
-export default function DocumentChecker({ isBn, onBack, onOpenToolkit, initialApplicationId = 'scholarship' }: { isBn: boolean; onBack: () => void; onOpenToolkit: () => void; initialApplicationId?: ApplicationKind }) {
+export default function DocumentChecker({ isBn, onBack, onOpenToolkit, initialApplicationId = 'scholarship', applicationLocked = false, onReadinessChange, onContinueToReport }: { isBn: boolean; onBack: () => void; onOpenToolkit: (file?: File) => void; initialApplicationId?: ApplicationKind; applicationLocked?: boolean; onReadinessChange?: (report: DocumentReadiness) => void; onContinueToReport?: () => void }) {
   const [applicationId, setApplicationId] = useState<ApplicationKind>(initialApplicationId)
   const [records, setRecords] = useState<Record<string, FileRecord>>({})
   const [expectedName, setExpectedName] = useState('')
@@ -206,19 +214,21 @@ export default function DocumentChecker({ isBn, onBack, onOpenToolkit, initialAp
   const [draggingId, setDraggingId] = useState<string | null>(null)
   const objectUrls = useRef(new Set<string>())
   const app = useMemo(() => applicationRequirements.find(item => item.id === applicationId)!, [applicationId])
-  const requiredDocuments = app.documents.filter(item => item.required)
-  const availableCount = requiredDocuments.filter(item => records[item.id]?.status === 'available').length
-  const missingCount = requiredDocuments.filter(item => !records[item.id] || records[item.id].status === 'missing').length
-  const correctionCount = requiredDocuments.filter(item => records[item.id]?.status === 'updating' || ['warning', 'failed'].includes(records[item.id]?.result.status || '')).length
-  const manualCount = requiredDocuments.filter(item => records[item.id]?.status === 'review' || records[item.id]?.result.status === 'manual').length
-  const addressedCount = requiredDocuments.length - missingCount
-  const progress = requiredDocuments.length ? Math.round(availableCount / requiredDocuments.length * 100) : 0
+  const coreDocuments = app.documents.filter(item => item.common)
+  const availableCount = coreDocuments.filter(item => records[item.id]?.status === 'available' && records[item.id]?.result.status === 'passed').length
+  const missingCount = coreDocuments.filter(item => !records[item.id] || records[item.id].status === 'missing').length
+  const correctionCount = coreDocuments.filter(item => records[item.id]?.status === 'updating' || ['warning', 'failed'].includes(records[item.id]?.result.status || '')).length
+  const manualCount = coreDocuments.filter(item => records[item.id]?.status === 'review' || records[item.id]?.result.status === 'manual').length
+  const addressedCount = coreDocuments.length - missingCount
+  const progress = coreDocuments.length ? Math.round(availableCount / coreDocuments.length * 100) : 0
+  const readiness: DocumentReadiness = { applicationId, starterCount: coreDocuments.length, availableCount, missingCount, correctionCount, manualCount, inspectedCount: Object.values(records).filter(record => !!record.file.name).length }
   const nameChecks = Object.values(records).map(record => record.fieldCheck.name).filter((value): value is boolean => value !== null)
   const dateChecks = Object.values(records).map(record => record.fieldCheck.dateOfBirth).filter((value): value is boolean => value !== null)
   const possibleNameMismatch = !!expectedName && nameChecks.includes(true) && nameChecks.includes(false)
   const possibleDateMismatch = !!expectedDob && dateChecks.includes(true) && dateChecks.includes(false)
 
   useEffect(() => () => { objectUrls.current.forEach(url => URL.revokeObjectURL(url)); objectUrls.current.clear() }, [])
+  useEffect(() => { onReadinessChange?.(readiness) }, [applicationId, availableCount, missingCount, correctionCount, manualCount, readiness.inspectedCount, onReadinessChange])
   const createPreview = (file: File) => { const url = URL.createObjectURL(file); objectUrls.current.add(url); return url }
   const releasePreview = (url: string) => { URL.revokeObjectURL(url); objectUrls.current.delete(url) }
 
@@ -329,7 +339,7 @@ export default function DocumentChecker({ isBn, onBack, onOpenToolkit, initialAp
 
     <section className="checker-application checker-panel">
       <div className="checker-step-heading"><span className="checker-step-number">1</span><div><h2>{tr(isBn, 'Choose your application', 'আবেদন বেছে নিন')}</h2><p>{tr(isBn, 'We will make a starter checklist for this type.', 'এই ধরনের জন্য একটি প্রাথমিক তালিকা তৈরি হবে।')}</p></div></div>
-      <label className="form-label checker-app-select">{tr(isBn, 'Application type', 'আবেদনের ধরন')}<select value={applicationId} onChange={event => changeApplication(event.target.value as ApplicationKind)}>{applicationRequirements.map(item => <option key={item.id} value={item.id}>{tr(isBn, item.label, item.labelBn)}</option>)}</select></label>
+      <label className="form-label checker-app-select">{tr(isBn, 'Application type', 'আবেদনের ধরন')}<select value={applicationId} disabled={applicationLocked} onChange={event => changeApplication(event.target.value as ApplicationKind)}>{applicationRequirements.map(item => <option key={item.id} value={item.id}>{tr(isBn, item.label, item.labelBn)}</option>)}</select></label>
       <p className="checker-source-note"><CircleAlert size={16}/>{tr(isBn, app.sourceNote, app.sourceNoteBn)}</p>
     </section>
 
@@ -343,28 +353,28 @@ export default function DocumentChecker({ isBn, onBack, onOpenToolkit, initialAp
     </section>
 
     <section className="checker-list-section" aria-labelledby="checker-documents-title">
-      <div className="checker-list-title"><div><span className="eyebrow"><span className="eyebrow-dot"/>{tr(isBn, 'YOUR CHECKLIST', 'আপনার তালিকা')}</span><h2 id="checker-documents-title">{tr(isBn, 'Documents to prepare', 'যে নথি তৈরি রাখবেন')}</h2><p>{tr(isBn, 'Add a file to check if it opens and looks readable. You can set a status yourself.', 'ফাইল খুলছে ও পড়া যাচ্ছে কি না দেখুন। চাইলে নিজেই অবস্থা বেছে নিন।')}</p></div><span className="checker-count-pill">{tr(isBn, `${availableCount} of ${requiredDocuments.length} required ready`, `${requiredDocuments.length}টির মধ্যে ${availableCount}টি প্রয়োজনীয় তৈরি`)}</span></div>
-      <div className="checker-progress" role="progressbar" aria-label={tr(isBn, 'Required documents available', 'প্রয়োজনীয় নথি তৈরি')} aria-valuemin={0} aria-valuemax={requiredDocuments.length} aria-valuenow={availableCount}><span style={{ width: `${progress}%` }}/></div>
+      <div className="checker-list-title"><div><span className="eyebrow"><span className="eyebrow-dot"/>{tr(isBn, 'YOUR CHECKLIST', 'আপনার তালিকা')}</span><h2 id="checker-documents-title">{tr(isBn, 'Documents to prepare', 'যে নথি তৈরি রাখবেন')}</h2><p>{tr(isBn, 'Add a file to check if it opens and looks readable. You can set a status yourself.', 'ফাইল খুলছে ও পড়া যাচ্ছে কি না দেখুন। চাইলে নিজেই অবস্থা বেছে নিন।')}</p></div><span className="checker-count-pill">{tr(isBn, `${availableCount} of ${coreDocuments.length} common items ready`, `${coreDocuments.length}টি সাধারণ নথির মধ্যে ${availableCount}টি তৈরি`)}</span></div>
+      <div className="checker-progress" role="progressbar" aria-label={tr(isBn, 'Common starter documents available', 'সাধারণ প্রাথমিক নথি তৈরি')} aria-valuemin={0} aria-valuemax={coreDocuments.length} aria-valuenow={availableCount}><span style={{ width: `${progress}%` }}/></div>
       <p className="checker-progress-caption">{tr(isBn, `${addressedCount} checked · ${missingCount} missing`, `${addressedCount}টি দেখা হয়েছে · ${missingCount}টি নেই`)}</p>
 
       {message && <div className="checker-message" role="alert"><CircleAlert size={17}/>{message}<button onClick={() => setMessage('')} aria-label={tr(isBn, 'Dismiss', 'বন্ধ করুন')}><X size={15}/></button></div>}
       <div className="checker-doc-groups">
-        {([true, false] as const).map(required => <div className="checker-doc-group" key={String(required)}>
-          <h3>{required ? tr(isBn, 'Required documents', 'প্রয়োজনীয় নথি') : tr(isBn, 'Optional documents', 'ঐচ্ছিক নথি')}<span>{app.documents.filter(item => item.required === required).length}</span></h3>
-          <div className="checker-doc-grid">{app.documents.filter(item => item.required === required).map((item, index) => {
+        {([true, false] as const).map(common => <div className="checker-doc-group" key={String(common)}>
+          <h3>{common ? tr(isBn, 'Common starter documents', 'সাধারণ প্রাথমিক নথি') : tr(isBn, 'May be requested', 'চাওয়া হতে পারে')}<span>{app.documents.filter(item => item.common === common).length}</span></h3>
+          <div className="checker-doc-grid">{app.documents.filter(item => item.common === common).map((item, index) => {
             const record = records[item.id]
             const status = record?.status || 'missing'
             const needsRecheck = !!record && (record.checkedName !== expectedName || record.checkedDob !== expectedDob)
             const isDragging = draggingId === item.id
             return <article key={item.id} className={`checker-doc-card ${isDragging ? 'dragging' : ''} ${record?.result.status === 'failed' ? 'has-failure' : ''}`} onDragOver={event => { event.preventDefault(); setDraggingId(item.id) }} onDragLeave={event => { if (!event.currentTarget.contains(event.relatedTarget as Node)) setDraggingId(null) }} onDrop={event => { event.preventDefault(); setDraggingId(null); void addFile(item, event.dataTransfer.files[0]) }}>
               <div className="checker-doc-card-top"><span className="checker-doc-icon">{item.label.toLowerCase().includes('photo') ? <FileImage size={18}/> : <FileText size={18}/>}</span><span className={`checker-status status-${status}`}>{tr(isBn, statusLabels[status][0], statusLabels[status][1])}</span></div>
-              <h4>{index + 1}. {tr(isBn, item.label, item.labelBn)}{item.required && <span className="required-star" aria-label={tr(isBn, 'Required', 'প্রয়োজনীয়')}>*</span>}</h4>
+              <h4>{index + 1}. {tr(isBn, item.label, item.labelBn)}</h4>
               <p>{tr(isBn, item.hint, item.hintBn)}</p>
               <label className="form-label checker-status-select">{tr(isBn, 'Checklist status', 'তালিকার অবস্থা')}<select value={status} onChange={event => setRecords(previous => ({ ...previous, [item.id]: previous[item.id] ? { ...previous[item.id], status: event.target.value as ChecklistStatus } : { file: new File([], ''), previewUrl: '', status: event.target.value as ChecklistStatus, result: makeResult('manual', 'No file was uploaded for automatic checks.', 'Add the document to inspect it.'), fieldCheck: { name: null, dateOfBirth: null, readableText: false }, checkedName: '', checkedDob: '' } }))}>{(['available', 'missing', 'updating', 'review'] as ChecklistStatus[]).map(value => <option key={value} value={value}>{tr(isBn, statusLabels[value][0], statusLabels[value][1])}</option>)}</select></label>
               {record?.file.name && <div className="checker-file-line"><span className="checker-file-name" title={record.file.name}><FileCheck2 size={15}/>{record.file.name}</span><span>{(record.file.size / 1024).toFixed(1)} KB</span></div>}
               {!record?.file.name && status === 'missing' && <div className="checker-result result-failed"><strong>{tr(isBn, resultLabels.failed[0], resultLabels.failed[1])}</strong><p>{tr(isBn, 'No file is attached, so this document could not be checked.', 'ফাইল যোগ করা নেই, তাই নথি যাচাই করা যায়নি।')}</p><small>{tr(isBn, 'Choose a file to run the local checks.', 'ডিভাইসে যাচাই করতে একটি ফাইল বেছে নিন।')}</small></div>}
               {!record?.file.name && status !== 'missing' && <div className="checker-result result-manual"><strong>{tr(isBn, resultLabels.manual[0], resultLabels.manual[1])}</strong><p>{tr(isBn, 'You marked this item, but no file is attached for an automatic check.', 'আপনি অবস্থা চিহ্নিত করেছেন, কিন্তু স্বয়ংক্রিয় যাচাইয়ের জন্য ফাইল যোগ করা নেই।')}</p><small>{tr(isBn, 'Add the file to inspect it in this browser.', 'এই ব্রাউজারে যাচাই করতে ফাইল যোগ করুন।')}</small></div>}
-              <div className="checker-upload-row"><label className="checker-upload-label"><Upload size={16}/>{record?.file.name ? tr(isBn, 'Replace file', 'ফাইল বদলান') : tr(isBn, 'Choose file', 'ফাইল বেছে নিন')}<input type="file" accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png" onChange={event => { void addFile(item, event.target.files?.[0]); event.currentTarget.value = '' }}/></label><small>{tr(isBn, `PDF, JPG, PNG · up to ${item.maxMb} MB`, `PDF, JPG, PNG · সর্বোচ্চ ${item.maxMb} MB`)}</small></div>
+              <div className="checker-upload-row"><label className="checker-upload-label"><Upload size={16}/>{record?.file.name ? tr(isBn, 'Replace file', 'ফাইল বদলান') : tr(isBn, 'Choose file', 'ফাইল বেছে নিন')}<input type="file" accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png" onChange={event => { void addFile(item, event.target.files?.[0]); event.currentTarget.value = '' }}/></label><small>{tr(isBn, `${item.formats.join(', ')} · checker limit ${item.checkerMaxMb} MB`, `${item.formats.join(', ')} · যাচাইয়ের সীমা ${item.checkerMaxMb} MB`)}</small></div>
               {record?.file.name && <>
                 <div className={`checker-result result-${record.result.status}`} role="status"><strong>{tr(isBn, resultLabels[record.result.status][0], resultLabels[record.result.status][1])}</strong><p>{record.result.reason}</p><small>{record.result.fix}</small>{(record.result.pageCount || record.result.dimensions) && <small className="checker-file-metrics">{record.result.pageCount ? `${tr(isBn, 'Pages', 'পাতা')}: ${record.result.pageCount}` : ''}{record.result.pageCount && record.result.dimensions ? ' · ' : ''}{record.result.dimensions ? `${tr(isBn, 'Size', 'মাপ')}: ${record.result.dimensions}` : ''}</small>}{record.fieldCheck.name !== null && expectedName && <small>{tr(isBn, 'Name text match', 'নামের লেখা মিল')}: {record.fieldCheck.name ? tr(isBn, 'Found', 'পাওয়া গেছে') : tr(isBn, 'Not found', 'পাওয়া যায়নি')}</small>}{record.fieldCheck.dateOfBirth !== null && expectedDob && <small>{tr(isBn, 'Date text match', 'তারিখের লেখা মিল')}: {record.fieldCheck.dateOfBirth ? tr(isBn, 'Found', 'পাওয়া গেছে') : tr(isBn, 'Not found', 'পাওয়া যায়নি')}</small>}</div>
                 {record.error && <div className="checker-message compact" role="alert">{record.error}</div>}
@@ -384,13 +394,14 @@ export default function DocumentChecker({ isBn, onBack, onOpenToolkit, initialAp
     <section className="checker-report checker-panel" aria-labelledby="checker-report-title">
       <div className="checker-step-heading"><span className="checker-step-number checker-step-soft"><ClipboardCheck size={17}/></span><div><h2 id="checker-report-title">{tr(isBn, 'Your document report', 'আপনার নথির রিপোর্ট')}</h2><p>{tr(isBn, 'A readiness summary for this device only.', 'শুধু এই ডিভাইসের জন্য প্রস্তুতির সারাংশ।')}</p></div></div>
       <div className="checker-report-grid">
-        <ReportStat label={tr(isBn, 'Required', 'প্রয়োজনীয়')} value={requiredDocuments.length}/><ReportStat label={tr(isBn, 'Available', 'আছে')} value={availableCount}/><ReportStat label={tr(isBn, 'Missing', 'নেই')} value={missingCount}/><ReportStat label={tr(isBn, 'Needs correction', 'সংশোধন দরকার')} value={correctionCount}/><ReportStat label={tr(isBn, 'Manual verification', 'নিজে যাচাই')} value={manualCount}/>
+        <ReportStat label={tr(isBn, 'Common items', 'সাধারণ নথি')} value={coreDocuments.length}/><ReportStat label={tr(isBn, 'Available', 'আছে')} value={availableCount}/><ReportStat label={tr(isBn, 'Missing', 'নেই')} value={missingCount}/><ReportStat label={tr(isBn, 'Needs correction', 'সংশোধন দরকার')} value={correctionCount}/><ReportStat label={tr(isBn, 'Manual verification', 'নিজে যাচাই')} value={manualCount}/>
       </div>
-      <div className="checker-next-steps"><h3>{tr(isBn, 'Recommended next steps', 'পরবর্তী করণীয়')}</h3><ol>{missingCount > 0 && <li>{tr(isBn, `Add or mark the ${missingCount} missing required document${missingCount === 1 ? '' : 's'}.`, `${missingCount}টি অনুপস্থিত প্রয়োজনীয় নথি যোগ করুন বা অবস্থা জানান।`)}</li>}{correctionCount > 0 && <li>{tr(isBn, 'Replace or update documents marked with a warning or failure.', 'সতর্কতা বা ব্যর্থ দেখানো নথি বদলান বা আপডেট করুন।')}</li>}{manualCount > 0 && <li>{tr(isBn, 'Review items marked for manual verification against the original.', 'মূল কপির সঙ্গে নিজে যাচাই করার নথিগুলি মিলিয়ে দেখুন।')}</li>}{missingCount === 0 && correctionCount === 0 && manualCount === 0 && <li>{tr(isBn, 'Review every page and compare it with the official application instructions.', 'সব পাতা দেখে সরকারি আবেদনের নির্দেশনার সঙ্গে মিলিয়ে নিন।')}</li>}<li>{tr(isBn, 'Confirm current requirements, expiry rules and accepted file sizes on the official provider website.', 'সরকারি প্রদানকারীর ওয়েবসাইটে বর্তমান নিয়ম, মেয়াদ ও ফাইল সাইজ যাচাই করুন।')}</li></ol></div>
-      <div className="checker-report-actions"><button className="outline-btn" onClick={onOpenToolkit}><FileImage size={16}/>{tr(isBn, 'Prepare a document', 'নথি তৈরি করুন')}</button><button className="primary-cta" onClick={onBack}>{tr(isBn, 'Return to my checklist', 'আমার তালিকায় ফিরুন')} <ArrowRight size={15}/></button></div>
+      <div className="checker-next-steps"><h3>{tr(isBn, 'Recommended next steps', 'পরবর্তী করণীয়')}</h3><ol>{missingCount > 0 && <li>{tr(isBn, `${missingCount} common starter item(s) are missing or not marked available.`, `${missingCount}টি সাধারণ প্রাথমিক নথি নেই বা তৈরি বলে চিহ্নিত নয়।`)}</li>}{correctionCount > 0 && <li>{tr(isBn, 'Replace or update documents marked with a warning or failure.', 'সতর্কতা বা ব্যর্থ দেখানো নথি বদলান বা আপডেট করুন।')}</li>}{manualCount > 0 && <li>{tr(isBn, 'Review items marked for manual verification against the original.', 'মূল কপির সঙ্গে নিজে যাচাই করার নথিগুলি মিলিয়ে দেখুন।')}</li>}{missingCount === 0 && correctionCount === 0 && manualCount === 0 && <li>{tr(isBn, 'Review every page and compare it with the official application instructions.', 'সব পাতা দেখে সরকারি আবেদনের নির্দেশনার সঙ্গে মিলিয়ে নিন।')}</li>}<li>{tr(isBn, 'Confirm current requirements, expiry rules and accepted file sizes on the official provider website.', 'সরকারি প্রদানকারীর ওয়েবসাইটে বর্তমান নিয়ম, মেয়াদ ও ফাইল সাইজ যাচাই করুন।')}</li></ol></div>
+      <div className="checker-report-actions"><button className="outline-btn" onClick={() => onOpenToolkit()}><FileImage size={16}/>{tr(isBn, 'Prepare a document', 'নথি তৈরি করুন')}</button><button className="primary-cta" onClick={onBack}>{tr(isBn, 'Return to checklist', 'তালিকায় ফিরুন')} <ArrowRight size={15}/></button>{onContinueToReport && <button className="primary-cta checker-continue-report" onClick={onContinueToReport}>{tr(isBn, 'Generate final readiness report', 'শেষ প্রস্তুতি রিপোর্ট তৈরি করুন')} <ArrowRight size={15}/></button>}</div>
       <p className="checker-report-disclaimer"><CheckCircle2 size={15}/>{tr(isBn, 'A “Passed” result means only that a basic file check succeeded. It does not verify identity, authenticity, eligibility or acceptance.', '“পাস” মানে শুধু সাধারণ ফাইল যাচাই সফল। এটি পরিচয়, সত্যতা, যোগ্যতা বা গ্রহণযোগ্যতা যাচাই করে না।')}</p>
     </section>
   </main>
 }
 
 function ReportStat({ label, value }: { label: string; value: number }) { return <div className="checker-report-stat"><strong>{value}</strong><span>{label}</span></div> }
+
