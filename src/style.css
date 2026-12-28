@@ -1519,3 +1519,24 @@ body,.app-shell{font-size:14px}
   .action-arrow{width:28px;height:28px}
   .action-number{top:10px;right:10px}
 }
+
+
+/* Replace decorative initials with a compact, accessible application flow. */
+.trust-flow{display:flex;align-items:flex-start;flex:none;gap:0}
+.trust-flow-step{display:grid;justify-items:center;align-content:start;gap:3px;width:38px;min-width:0}
+.trust-flow-node{display:grid;place-items:center;width:24px;height:24px;border:1px solid #d8e6dc;border-radius:9px;background:linear-gradient(145deg,#eef6ed,#e9edf8);color:#406a4c}
+.trust-flow-step small{display:block;color:#6e7d71;font-size:8px;line-height:1.2;white-space:nowrap}
+.trust-flow-connector{width:7px;height:2px;margin-top:11px;border-radius:2px;background:linear-gradient(90deg,#91b19a,#a9b8d2)}
+:root[data-theme="dark"] .trust-flow-node{border-color:#405777;background:linear-gradient(145deg,#223651,#25364c);color:#a3f0cf}
+:root[data-theme="dark"] .trust-flow-step small{color:#aab8d1}
+:root[data-theme="dark"] .trust-flow-connector{background:linear-gradient(90deg,#6c8bad,#8fe3c0)}
+@media(max-width:700px){
+  .trust-flow-step{width:36px}
+  .trust-flow-node{width:23px;height:23px}
+  .trust-flow-connector{width:5px;margin-top:10px}
+}
+@media(max-width:390px){
+  .trust-row{flex-wrap:wrap;gap:8px}
+  .trust-row>span:nth-child(2){flex:1;min-width:120px}
+  .trust-shield{display:none}
+}
