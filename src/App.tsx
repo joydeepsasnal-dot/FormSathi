@@ -50,7 +50,7 @@ const scholarships: Scholarship[] = [
   { id: 'chevening', title: 'Chevening Scholarship for India', provider: 'UK Government', category: 'Study abroad', state: 'United Kingdom', course: 'All courses', level: 'PG', year: '2027–28', status: '2027–28 applications closed', eligible: 'The official India page says the 2027–28 application round is closed. Read the next cycle’s criteria and dates when the provider publishes them.', url: 'https://www.chevening.org/scholarship/india/', eligibilityUrl: 'https://www.chevening.org/scholarship/india/', color: 'sage', icon: '✦' },
 ]
 
-type Portal = { name: string; aliases: string; domain: string; href: string; icon: string; tag: string; kind: 'service' | 'exam' | 'scheme'; brand?: 'aadhaar' | 'pan' }
+type Portal = { name: string; aliases: string; domain: string; href: string; icon: string; tag: string; kind: 'service' | 'exam' | 'scheme'; brand?: 'aadhaar' | 'pan' | 'digilocker' | 'voter' }
 type PortalCategory = 'identity' | 'education' | 'welfare' | 'farming' | 'finance'
 const portalCategories: { id: PortalCategory; en: string; bn: string }[] = [
   { id: 'identity', en: 'Identity & documents', bn: 'পরিচয় ও নথি' },
@@ -75,8 +75,8 @@ const portalCategoryLabel = (category: PortalCategory, isBn: boolean) => {
 const portals: Portal[] = [
   { name: 'Aadhaar services', aliases: 'aadhar adhar aadhaar uidai আধার আধার কার্ড', domain: 'uidai.gov.in', href: 'https://myaadhaar.uidai.gov.in/', icon: '▤', tag: 'Identity', kind: 'service', brand: 'aadhaar' },
   { name: 'PAN services', aliases: 'pan card income tax প্যান প্যান কার্ড', domain: 'incometax.gov.in', href: 'https://www.incometax.gov.in/iec/foportal/', icon: '▱', tag: 'Tax', kind: 'service', brand: 'pan' },
-  { name: 'DigiLocker', aliases: 'digilock digilocker digi locker ডিজিলকার ডিজি লকার', domain: 'digilocker.gov.in', href: 'https://www.digilocker.gov.in/', icon: '▧', tag: 'Documents', kind: 'service' },
-  { name: 'Voter services', aliases: 'voter id voter card election ভোটার ভোটার কার্ড', domain: 'voters.eci.gov.in', href: 'https://voters.eci.gov.in/', icon: '▰', tag: 'Identity', kind: 'service' },
+  { name: 'DigiLocker', aliases: 'digilock digilocker digi locker ডিজিলকার ডিজি লকার', domain: 'digilocker.gov.in', href: 'https://www.digilocker.gov.in/', icon: '▧', tag: 'Documents', kind: 'service', brand: 'digilocker' },
+  { name: 'Voter services', aliases: 'voter id voter card election ভোটার ভোটার কার্ড', domain: 'voters.eci.gov.in', href: 'https://voters.eci.gov.in/', icon: '▰', tag: 'Identity', kind: 'service', brand: 'voter' },
   { name: 'Driving licence', aliases: 'driving license driving licence parivahan sarathi লাইসেন্স ড্রাইভিং', domain: 'parivahan.gov.in', href: 'https://parivahan.gov.in/', icon: '▰', tag: 'Transport', kind: 'service' },
   { name: 'Scholarship portals', aliases: 'scholarship nsp svmcm aikyashree oasis বৃত্তি স্কলারশিপ', domain: 'scholarships.gov.in', href: 'https://scholarships.gov.in/', icon: '✳', tag: 'Education', kind: 'service' },
   { name: 'SSC exams', aliases: 'ssc staff selection commission cgl chsl mts gd constable cpo je selection post চাকরি পরীক্ষা', domain: 'ssc.gov.in', href: 'https://ssc.gov.in/for-candidates/examination-calendar', icon: '◈', tag: 'Exams', kind: 'exam' },
@@ -108,6 +108,12 @@ function PortalMark({ portal, className }: { portal: Portal; className: string }
   }
   if (portal.brand === 'pan') {
     return <span className={`${className} portal-mark pan-mark`} aria-hidden="true"><span className="pan-lettering">PAN</span><span className="pan-rule"/><span className="pan-caption">INCOME TAX</span></span>
+  }
+  if (portal.brand === 'digilocker') {
+    return <span className={className + ' portal-mark digilocker-mark'} aria-hidden="true"><svg viewBox="0 0 40 40" fill="none"><path d="M10 5.5h13l7 7V32a2.8 2.8 0 0 1-2.8 2.8H10A2.8 2.8 0 0 1 7.2 32V8.3A2.8 2.8 0 0 1 10 5.5Z" fill="#F7FBFF" stroke="#2868C8" strokeWidth="1.8" strokeLinejoin="round"/><path d="M23 5.8v7h6.7M12 18h12M12 22h9" stroke="#2868C8" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/><rect x="21.5" y="23.3" width="11.5" height="9.2" rx="2.5" fill="#81D4B1" stroke="#1767B7" strokeWidth="1.5"/><path d="M24.2 23.3v-1.7a3.05 3.05 0 0 1 6.1 0v1.7" stroke="#1767B7" strokeWidth="1.5" strokeLinecap="round"/></svg></span>
+  }
+  if (portal.brand === 'voter') {
+    return <span className={className + ' portal-mark voter-mark'} aria-hidden="true"><svg viewBox="0 0 40 40" fill="none"><rect x="8" y="8" width="24" height="27" rx="4" fill="#FFFEFA" stroke="#22745D" strokeWidth="1.8"/><path d="M13 15.5h14M13 21h8M13 27h7" stroke="#92A49A" strokeWidth="1.6" strokeLinecap="round"/><path d="m23 25.5 2.5 2.5 5-6" stroke="#D8773B" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round"/><path d="M14 8V5.5M26 8V5.5" stroke="#22745D" strokeWidth="1.8" strokeLinecap="round"/></svg></span>
   }
   return <span className={className} aria-hidden="true">{portal.icon}</span>
 }
