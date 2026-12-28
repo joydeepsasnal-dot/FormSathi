@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap');
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -1671,4 +1671,17 @@ body,.app-shell{font-size:14px}
   .trust-flow-step{width:35px;gap:3px}
   .trust-flow-node{width:25px;height:25px;border-radius:9px}
   .trust-flow-connector{width:6px;margin-top:12px}
+}
+
+
+/* A geometric display face gives the homepage action section its own voice. */
+.action-section .section-heading-row h2{
+  font-family:'Outfit','DM Sans',sans-serif;
+  font-size:clamp(25px,2.2vw,30px);
+  font-weight:650;
+  letter-spacing:-.65px;
+  line-height:1.15;
+}
+@media(max-width:700px){
+  .action-section .section-heading-row h2{font-size:clamp(23px,6.1vw,27px)}
 }
