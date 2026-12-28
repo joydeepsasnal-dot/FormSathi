@@ -1815,3 +1815,51 @@ body,.app-shell{font-size:14px}
   background:linear-gradient(135deg,rgba(159,232,195,.86),rgba(181,191,244,.82))!important;
   box-shadow:0 11px 22px rgba(47,74,84,.16),inset 0 1px 0 #fff;
 }
+
+
+/* Navigation and theme-switch microinteractions. */
+.nav-link{
+  position:relative;
+  transition:color .2s ease,background-color .22s ease,transform .2s cubic-bezier(.2,.75,.25,1),box-shadow .22s ease;
+}
+.nav-link:hover{transform:translateY(-1px)}
+.nav-link:active{transform:scale(.96)}
+.nav-link.active{animation:formsathi-nav-switch .32s cubic-bezier(.2,.8,.25,1)}
+:root[data-theme="dark"] .nav-link.active{box-shadow:inset 0 0 0 1px rgba(160,241,210,.1)}
+:root[data-theme="light"] .nav-link.active{box-shadow:inset 0 0 0 1px rgba(74,113,184,.08)}
+.language-button,.appearance-button,.saved-button,.get-started-button,.get-started-mobile,.menu-button,.theme-choice{
+  transition:transform .18s cubic-bezier(.2,.75,.25,1),background-color .22s ease,border-color .22s ease,box-shadow .22s ease,color .22s ease;
+}
+.language-button:hover,.appearance-button:hover,.saved-button:hover,.get-started-button:hover,.get-started-mobile:hover,.menu-button:hover{transform:translateY(-1px)}
+.language-button:active,.appearance-button:active,.saved-button:active,.get-started-button:active,.get-started-mobile:active,.menu-button:active,.theme-choice:active{transform:scale(.96)}
+.appearance-button[aria-expanded="true"]{box-shadow:0 0 0 3px rgba(142,227,194,.1)}
+.appearance-glyph{display:inline-grid;place-items:center;transition:transform .25s cubic-bezier(.2,.8,.25,1)}
+.appearance-button[aria-expanded="true"] .appearance-glyph{transform:rotate(-12deg) scale(1.08)}
+.theme-choice.selected{animation:formsathi-theme-pop .24s cubic-bezier(.2,.8,.25,1)}
+.theme-choice svg:last-child{animation:formsathi-check-in .22s ease-out}
+.more-tools-trigger>svg:last-child{transition:transform .22s ease}
+.more-tools-trigger[aria-expanded="true"]>svg:last-child{transform:rotate(180deg)}
+.more-tools-panel{transform-origin:top right;animation:formsathi-menu-in .2s cubic-bezier(.2,.8,.25,1)}
+.more-tools-panel>button{transition:background-color .16s ease,transform .16s ease}
+.more-tools-panel>button:hover{transform:translateX(2px)}
+.mobile-nav .nav-link{animation:formsathi-menu-in .22s cubic-bezier(.2,.8,.25,1) both}
+.mobile-nav .nav-link:nth-child(2){animation-delay:20ms}
+.mobile-nav .nav-link:nth-child(3){animation-delay:40ms}
+.mobile-nav .nav-link:nth-child(4){animation-delay:60ms}
+.app-shell>main{animation:formsathi-page-in .28s cubic-bezier(.2,.72,.28,1) both}
+@keyframes formsathi-nav-switch{
+  0%{transform:translateY(2px) scale(.94);filter:brightness(.94)}
+  65%{transform:translateY(-1px) scale(1.025)}
+  100%{transform:translateY(0) scale(1);filter:brightness(1)}
+}
+@keyframes formsathi-theme-pop{
+  0%{transform:scale(.96)}
+  65%{transform:scale(1.025)}
+  100%{transform:scale(1)}
+}
+@keyframes formsathi-check-in{from{opacity:0;transform:scale(.55) rotate(-20deg)}to{opacity:1;transform:scale(1) rotate(0)}}
+@keyframes formsathi-menu-in{from{opacity:0;transform:translateY(-5px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes formsathi-page-in{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){
+  .app-shell *, .app-shell *::before, .app-shell *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}
+}
