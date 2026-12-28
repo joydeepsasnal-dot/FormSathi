@@ -2177,3 +2177,42 @@ body,.app-shell{font-size:14px}
   background:linear-gradient(110deg,#1b292e,#1b1a18)!important;
   border-color:#355550!important;
 }
+
+
+/* Distinct, meaning-based icon tiles for portal and scheme cards. */
+.portal-symbol-mark{
+  position:relative;
+  display:grid;
+  place-items:center;
+  overflow:hidden;
+  border:1px solid rgba(162,190,222,.24)!important;
+  border-radius:13px;
+  background:linear-gradient(145deg,#263653,#202c43)!important;
+  color:#b5edda!important;
+  box-shadow:0 5px 13px rgba(4,12,28,.16),inset 0 1px 0 rgba(255,255,255,.09);
+  transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease;
+}
+.portal-symbol-mark svg{display:block;width:22px;height:22px;flex:none}
+.portal-card-open:hover .portal-symbol-mark{transform:translateY(-1px);box-shadow:0 7px 16px rgba(4,12,28,.22),inset 0 1px 0 rgba(255,255,255,.13)}
+:root[data-theme="dark"] .portal-symbol-scholarship,:root[data-theme="dark"] .portal-symbol-yogyashree{background:linear-gradient(145deg,#3a315b,#2a2c4c)!important;border-color:#665b94!important;color:#d4c7ff!important}
+:root[data-theme="dark"] .portal-symbol-ssc,:root[data-theme="dark"] .portal-symbol-awas-urban,:root[data-theme="dark"] .portal-symbol-svanidhi,:root[data-theme="dark"] .portal-symbol-pension{background:linear-gradient(145deg,#29466c,#233550)!important;border-color:#4c6d9e!important;color:#c2d9ff!important}
+:root[data-theme="dark"] .portal-symbol-jee,:root[data-theme="dark"] .portal-symbol-mudra,:root[data-theme="dark"] .portal-symbol-abhyudaya{background:linear-gradient(145deg,#48366a,#303252)!important;border-color:#6a5c9c!important;color:#dfceff!important}
+:root[data-theme="dark"] .portal-symbol-wbjee,:root[data-theme="dark"] .portal-symbol-ayushman,:root[data-theme="dark"] .portal-symbol-awas-gramin,:root[data-theme="dark"] .portal-symbol-krishak{background:linear-gradient(145deg,#24534f,#203d46)!important;border-color:#467c72!important;color:#b1f0d6!important}
+:root[data-theme="dark"] .portal-symbol-annapurna,:root[data-theme="dark"] .portal-symbol-food,:root[data-theme="dark"] .portal-symbol-fasal,:root[data-theme="dark"] .portal-symbol-surya{background:linear-gradient(145deg,#59472f,#37354a)!important;border-color:#80684a!important;color:#f4d49b!important}
+:root[data-theme="dark"] .portal-symbol-sukanya,:root[data-theme="dark"] .portal-symbol-lakshmir{background:linear-gradient(145deg,#59374d,#39324f)!important;border-color:#805276!important;color:#ffd0e2!important}
+:root[data-theme="dark"] .portal-symbol-ujjwala,:root[data-theme="dark"] .portal-symbol-vishwakarma{background:linear-gradient(145deg,#5b3c35,#39314a)!important;border-color:#80564a!important;color:#ffcfaa!important}
+:root[data-theme="dark"] .portal-symbol-kisan,:root[data-theme="dark"] .portal-symbol-krishak{background:linear-gradient(145deg,#2d5741,#243a3d)!important;border-color:#507c5b!important;color:#c3f2b6!important}
+:root[data-theme="light"] .portal-symbol-mark{border-color:#d8e2eb!important;background:linear-gradient(145deg,#eef3f9,#e9f4f0)!important;color:#426b78!important;box-shadow:0 4px 11px rgba(33,55,81,.08),inset 0 1px 0 #fff}
+:root[data-theme="light"] .portal-symbol-scholarship,:root[data-theme="light"] .portal-symbol-yogyashree{background:linear-gradient(145deg,#f0ebff,#eaf0fd)!important;border-color:#ded5f4!important;color:#675a9b!important}
+:root[data-theme="light"] .portal-symbol-ssc,:root[data-theme="light"] .portal-symbol-awas-urban,:root[data-theme="light"] .portal-symbol-svanidhi,:root[data-theme="light"] .portal-symbol-pension{background:linear-gradient(145deg,#e9f1ff,#f0f4fb)!important;border-color:#d4dff0!important;color:#426b9c!important}
+:root[data-theme="light"] .portal-symbol-jee,:root[data-theme="light"] .portal-symbol-mudra,:root[data-theme="light"] .portal-symbol-abhyudaya{background:linear-gradient(145deg,#f0eaff,#e9edfa)!important;border-color:#ddd7f0!important;color:#685995!important}
+:root[data-theme="light"] .portal-symbol-wbjee,:root[data-theme="light"] .portal-symbol-ayushman,:root[data-theme="light"] .portal-symbol-awas-gramin,:root[data-theme="light"] .portal-symbol-krishak{background:linear-gradient(145deg,#e8f6ef,#eaf3f4)!important;border-color:#d1e7dc!important;color:#34755c!important}
+:root[data-theme="light"] .portal-symbol-annapurna,:root[data-theme="light"] .portal-symbol-food,:root[data-theme="light"] .portal-symbol-fasal,:root[data-theme="light"] .portal-symbol-surya{background:linear-gradient(145deg,#fff4df,#f5f1e9)!important;border-color:#ebddc4!important;color:#946c2e!important}
+:root[data-theme="light"] .portal-symbol-sukanya,:root[data-theme="light"] .portal-symbol-lakshmir{background:linear-gradient(145deg,#fff0f5,#f6eef7)!important;border-color:#ecd9e5!important;color:#9b5574!important}
+:root[data-theme="light"] .portal-symbol-ujjwala,:root[data-theme="light"] .portal-symbol-vishwakarma{background:linear-gradient(145deg,#fff0e6,#f6eee9)!important;border-color:#ebd9ce!important;color:#a75d39!important}
+:root[data-theme="light"] .portal-symbol-kisan,:root[data-theme="light"] .portal-symbol-krishak{background:linear-gradient(145deg,#e9f5e8,#eff5ec)!important;border-color:#d5e6d1!important;color:#477347!important}
+:root[data-theme="dark"] .portal-card-open:has(.portal-symbol-mark){background:linear-gradient(112deg,#1b2739,#1c1d28)!important;border-color:#34425f!important}
+:root[data-theme="dark"] .portal-card-open:has(.portal-symbol-mark):hover{border-color:#5e789a!important;box-shadow:0 12px 26px rgba(2,9,24,.28)}
+:root[data-theme="light"] .portal-card-open:has(.portal-symbol-mark){background:linear-gradient(112deg,#fff,#f6f8fc)!important;border-color:#dde4ee!important}
+:root[data-theme="light"] .portal-card-open:has(.portal-symbol-mark):hover{border-color:#b8c9dd!important;box-shadow:0 12px 26px rgba(44,63,92,.11)}
+@media(prefers-reduced-motion:reduce){.portal-symbol-mark{transition:none}.portal-card-open:hover .portal-symbol-mark{transform:none}}
