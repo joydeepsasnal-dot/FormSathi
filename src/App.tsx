@@ -115,6 +115,9 @@ function PortalMark({ portal, className }: { portal: Portal; className: string }
   if (portal.brand === 'voter') {
     return <span className={className + ' portal-mark voter-mark'} aria-hidden="true"><svg viewBox="0 0 40 40" fill="none"><rect x="8" y="8" width="24" height="27" rx="4" fill="#FFFEFA" stroke="#22745D" strokeWidth="1.8"/><path d="M13 15.5h14M13 21h8M13 27h7" stroke="#92A49A" strokeWidth="1.6" strokeLinecap="round"/><path d="m23 25.5 2.5 2.5 5-6" stroke="#D8773B" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round"/><path d="M14 8V5.5M26 8V5.5" stroke="#22745D" strokeWidth="1.8" strokeLinecap="round"/></svg></span>
   }
+  if (portal.name.toLowerCase().includes('driving licence')) {
+    return <span className={className + ' portal-mark driving-mark'} aria-hidden="true"><svg viewBox="0 0 40 40" fill="none"><rect x="4.5" y="4.5" width="31" height="31" rx="9" fill="#18364A" stroke="#4D8A90" strokeWidth="1.3"/><path d="m9 23.8 1.6-6.1c.3-1.1 1.1-1.8 2.2-1.8h14.4c1.1 0 1.9.7 2.2 1.8l1.6 6.1v4.6H9v-4.6Z" fill="#A5EED3" stroke="#DDFBF0" strokeWidth="1.4" strokeLinejoin="round"/><path d="m12.1 16 1.4-3.7c.3-.8 1.1-1.3 2-1.3h8.9c.9 0 1.7.5 2 1.3l1.4 3.7M9.8 21h20.4M12.5 25.1h.1m14.8 0h.1" stroke="#18364A" strokeWidth="1.6" strokeLinecap="round"/><rect x="23.7" y="23.4" width="10.6" height="10.2" rx="3" fill="#FFFDF8" stroke="#80CFB4" strokeWidth="1.2"/><path d="m26.2 28.4 1.8 1.7 3.6-3.8" stroke="#278869" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg></span>
+  }
   return <span className={className} aria-hidden="true">{portal.icon}</span>
 }
 
