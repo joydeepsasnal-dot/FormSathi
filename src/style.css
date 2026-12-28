@@ -1602,3 +1602,73 @@ body,.app-shell{font-size:14px}
   :root[data-theme="dark"] .action-grid .action-card strong,
   :root[data-theme="light"] .action-grid .action-card strong{font-size:14px}
 }
+
+
+/* Polished flowchart treatment for the hero trust marker. */
+.trust-flow{
+  align-items:center;
+  gap:0;
+  padding:7px 9px 6px;
+  border:1px solid rgba(160,196,220,.22);
+  border-radius:15px;
+  background:linear-gradient(145deg,rgba(31,49,74,.92),rgba(22,38,59,.94));
+  box-shadow:0 9px 22px rgba(3,10,25,.2),inset 0 1px 0 rgba(255,255,255,.08);
+}
+.trust-flow-step{width:38px;gap:4px}
+.trust-flow-node{
+  width:27px;
+  height:27px;
+  border:1px solid rgba(164,222,204,.34);
+  border-radius:10px;
+  background:linear-gradient(145deg,#29445a,#20354b);
+  color:#a5f0ce;
+  box-shadow:0 3px 9px rgba(0,0,0,.15),inset 0 1px 0 rgba(255,255,255,.09);
+}
+.trust-flow-step:nth-of-type(3) .trust-flow-node{color:#c0c9ff;border-color:rgba(180,188,255,.38)}
+.trust-flow-step:nth-of-type(5) .trust-flow-node{color:#a9efd0}
+.trust-flow-step small{
+  color:#d9e5ec;
+  font-size:8.5px;
+  font-weight:600;
+  letter-spacing:.05px;
+}
+.trust-flow-connector{
+  position:relative;
+  width:8px;
+  height:2px;
+  margin-top:13px;
+  border-radius:3px;
+  background:linear-gradient(90deg,#91d9c1,#a6b8e8);
+}
+.trust-flow-connector::after{
+  position:absolute;
+  top:-2px;
+  right:0;
+  width:5px;
+  height:5px;
+  border-top:1px solid #abcbe0;
+  border-right:1px solid #abcbe0;
+  content:"";
+  transform:rotate(45deg);
+}
+:root[data-theme="light"] .trust-flow{
+  border-color:#dbe6df;
+  background:linear-gradient(145deg,#fffefa,#f0f6f0);
+  box-shadow:0 8px 20px rgba(38,64,48,.09),inset 0 1px 0 #fff;
+}
+:root[data-theme="light"] .trust-flow-node{
+  border-color:#d3e3d7;
+  background:linear-gradient(145deg,#f7fbf4,#e9f1eb);
+  color:#477857;
+  box-shadow:0 3px 8px rgba(43,73,51,.08),inset 0 1px 0 #fff;
+}
+:root[data-theme="light"] .trust-flow-step:nth-of-type(3) .trust-flow-node{color:#6576a9;border-color:#d9deed}
+:root[data-theme="light"] .trust-flow-step small{color:#556a5c}
+:root[data-theme="light"] .trust-flow-connector{background:linear-gradient(90deg,#9cc8aa,#b6bddb)}
+:root[data-theme="light"] .trust-flow-connector::after{border-color:#9ebba7}
+@media(max-width:700px){
+  .trust-flow{padding:6px 8px 5px;border-radius:13px}
+  .trust-flow-step{width:35px;gap:3px}
+  .trust-flow-node{width:25px;height:25px;border-radius:9px}
+  .trust-flow-connector{width:6px;margin-top:12px}
+}
