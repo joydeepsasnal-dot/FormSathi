@@ -1863,3 +1863,35 @@ body,.app-shell{font-size:14px}
 @media(prefers-reduced-motion:reduce){
   .app-shell *, .app-shell *::before, .app-shell *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}
 }
+
+
+/* Color-coded active indicator for navigation switches. */
+.desktop-nav>.nav-link:nth-child(1){--nav-switch-accent:#8ceac2}
+.desktop-nav>.nav-link:nth-child(2){--nav-switch-accent:#a9a8ff}
+.desktop-nav>.nav-link:nth-child(3){--nav-switch-accent:#f2a879}
+.desktop-nav>.nav-link:nth-child(4){--nav-switch-accent:#8dcaf0}
+.desktop-nav .more-tools-trigger{--nav-switch-accent:#c8ed82}
+.nav-link::after{
+  position:absolute;
+  right:14px;
+  bottom:4px;
+  left:14px;
+  height:2px;
+  border-radius:3px;
+  background:linear-gradient(90deg,var(--nav-switch-accent,#8ceac2),rgba(191,187,255,.92));
+  box-shadow:0 0 9px var(--nav-switch-accent,#8ceac2);
+  content:"";
+  opacity:0;
+  transform:scaleX(.2);
+  transform-origin:center;
+  transition:opacity .18s ease,transform .24s cubic-bezier(.2,.8,.25,1);
+}
+.nav-link.active::after{opacity:1;transform:scaleX(1);animation:formsathi-nav-color .38s ease-out}
+.nav-link:hover:not(.active)::after{opacity:.48;transform:scaleX(.58)}
+@keyframes formsathi-nav-color{
+  0%{opacity:0;transform:scaleX(.18);filter:saturate(.55)}
+  62%{opacity:1;transform:scaleX(1.08);filter:saturate(1.35)}
+  100%{opacity:1;transform:scaleX(1);filter:saturate(1)}
+}
+:root[data-theme="light"] .nav-link::after{box-shadow:0 0 8px color-mix(in srgb,var(--nav-switch-accent,#8ceac2) 45%,transparent)}
+@media(prefers-reduced-motion:reduce){.nav-link::after{animation:none!important}}
