@@ -2100,3 +2100,80 @@ body,.app-shell{font-size:14px}
   .brand-mark{transition:none}
   .brand:hover .brand-mark{transform:none}
 }
+
+
+/* Original, low contrast background illustration for a calmer application workspace. */
+.app-shell{
+  background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201440%20960%22%3E%3Cdefs%3E%3CradialGradient%20id%3D%22mint%22%3E%3Cstop%20stop-color%3D%22%2378E7BE%22%20stop-opacity%3D%22.2%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%2378E7BE%22%20stop-opacity%3D%220%22%2F%3E%3C%2FradialGradient%3E%3CradialGradient%20id%3D%22violet%22%3E%3Cstop%20stop-color%3D%22%238E91E8%22%20stop-opacity%3D%22.16%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%238E91E8%22%20stop-opacity%3D%220%22%2F%3E%3C%2FradialGradient%3E%3Cpattern%20id%3D%22dots%22%20width%3D%2218%22%20height%3D%2218%22%20patternUnits%3D%22userSpaceOnUse%22%3E%3Ccircle%20cx%3D%222%22%20cy%3D%222%22%20r%3D%221%22%20fill%3D%22%23B8F4D9%22%20fill-opacity%3D%22.38%22%2F%3E%3C%2Fpattern%3E%3C%2Fdefs%3E%3Ccircle%20cx%3D%221260%22%20cy%3D%22110%22%20r%3D%22480%22%20fill%3D%22url(%23mint)%22%2F%3E%3Ccircle%20cx%3D%22120%22%20cy%3D%22820%22%20r%3D%22420%22%20fill%3D%22url(%23violet)%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23C4D9FF%22%20stroke-opacity%3D%22.085%22%3E%3Ccircle%20cx%3D%221260%22%20cy%3D%22120%22%20r%3D%22290%22%2F%3E%3Ccircle%20cx%3D%221260%22%20cy%3D%22120%22%20r%3D%22326%22%2F%3E%3Cpath%20d%3D%22M875%20805c170-104%20320-95%20565-230M1020%20540c95%200%20128%2050%20215%2050s135-60%20205-60%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22rotate(-12%201180%20410)%22%20fill%3D%22none%22%20stroke%3D%22%239CEBD0%22%20stroke-opacity%3D%22.065%22%3E%3Crect%20x%3D%221040%22%20y%3D%22315%22%20width%3D%22290%22%20height%3D%22190%22%20rx%3D%2224%22%2F%3E%3Cpath%20d%3D%22M1076%20365h205M1076%20392h154M1076%20419h176%22%2F%3E%3C%2Fg%3E%3Crect%20x%3D%221110%22%20y%3D%2224%22%20width%3D%22250%22%20height%3D%22185%22%20fill%3D%22url(%23dots)%22%20opacity%3D%22.38%22%2F%3E%3C%2Fsvg%3E")!important;
+  background-position:center top!important;
+  background-repeat:no-repeat!important;
+  background-size:cover!important;
+  background-attachment:fixed!important;
+}
+:root[data-theme="light"] .app-shell{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201440%20960%22%3E%3Cdefs%3E%3CradialGradient%20id%3D%22mint%22%3E%3Cstop%20stop-color%3D%22%2370CFA7%22%20stop-opacity%3D%22.19%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%2370CFA7%22%20stop-opacity%3D%220%22%2F%3E%3C%2FradialGradient%3E%3CradialGradient%20id%3D%22violet%22%3E%3Cstop%20stop-color%3D%22%23A5A0DD%22%20stop-opacity%3D%22.15%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23A5A0DD%22%20stop-opacity%3D%220%22%2F%3E%3C%2FradialGradient%3E%3Cpattern%20id%3D%22dots%22%20width%3D%2218%22%20height%3D%2218%22%20patternUnits%3D%22userSpaceOnUse%22%3E%3Ccircle%20cx%3D%222%22%20cy%3D%222%22%20r%3D%221%22%20fill%3D%22%23668C7B%22%20fill-opacity%3D%22.34%22%2F%3E%3C%2Fpattern%3E%3C%2Fdefs%3E%3Ccircle%20cx%3D%221260%22%20cy%3D%22110%22%20r%3D%22480%22%20fill%3D%22url(%23mint)%22%2F%3E%3Ccircle%20cx%3D%22120%22%20cy%3D%22820%22%20r%3D%22420%22%20fill%3D%22url(%23violet)%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%236A7C9E%22%20stroke-opacity%3D%22.075%22%3E%3Ccircle%20cx%3D%221260%22%20cy%3D%22120%22%20r%3D%22290%22%2F%3E%3Ccircle%20cx%3D%221260%22%20cy%3D%22120%22%20r%3D%22326%22%2F%3E%3Cpath%20d%3D%22M875%20805c170-104%20320-95%20565-230M1020%20540c95%200%20128%2050%20215%2050s135-60%20205-60%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22rotate(-12%201180%20410)%22%20fill%3D%22none%22%20stroke%3D%22%23598B73%22%20stroke-opacity%3D%22.06%22%3E%3Crect%20x%3D%221040%22%20y%3D%22315%22%20width%3D%22290%22%20height%3D%22190%22%20rx%3D%2224%22%2F%3E%3Cpath%20d%3D%22M1076%20365h205M1076%20392h154M1076%20419h176%22%2F%3E%3C%2Fg%3E%3Crect%20x%3D%221110%22%20y%3D%2224%22%20width%3D%22250%22%20height%3D%22185%22%20fill%3D%22url(%23dots)%22%20opacity%3D%22.34%22%2F%3E%3C%2Fsvg%3E")!important}
+@media(max-width:700px){
+  .app-shell{background-size:auto 100vh!important;background-position:center top!important}
+}
+
+/* Trim oversized top and bottom spacing around the homepage hero. */
+@media(min-width:981px){
+  .hero.page-wrap{min-height:520px!important;padding-top:28px!important;padding-bottom:30px!important;gap:40px!important}
+  .hero-art{min-height:430px}
+}
+@media(min-width:701px) and (max-width:980px){
+  .hero{min-height:480px!important;padding-top:24px!important;padding-bottom:26px!important}
+  .hero-art{min-height:380px}
+}
+@media(max-width:700px){
+  .hero{min-height:0!important;padding-top:20px!important;padding-bottom:24px!important}
+}
+
+/* Keep the featured portal section proportional to its content. */
+.portal-band{
+  height:auto!important;
+  min-height:0!important;
+  padding-top:20px!important;
+  padding-bottom:20px!important;
+  align-content:center;
+}
+.portal-band-copy h2{margin-top:10px;margin-bottom:7px}
+.portal-band .text-link{margin-top:12px}
+@media(max-width:760px){
+  .portal-band{padding-top:17px!important;padding-bottom:17px!important}
+}
+
+/* Purpose-built transport emblem for the Driving licence portal. */
+.portal-mark.driving-mark{
+  position:relative;
+  overflow:hidden;
+  border:1px solid rgba(137,222,201,.38)!important;
+  border-radius:13px;
+  background:linear-gradient(145deg,#244862,#1b3a4c)!important;
+  color:#b7f1d9!important;
+  box-shadow:0 5px 13px rgba(4,14,28,.18),inset 0 1px 0 rgba(255,255,255,.12);
+}
+.portal-mark.driving-mark::after{
+  position:absolute;
+  right:-8px;
+  bottom:-12px;
+  width:30px;
+  height:30px;
+  border:1px solid rgba(169,240,213,.12);
+  border-radius:50%;
+  content:"";
+  pointer-events:none;
+}
+.portal-mark.driving-mark svg{width:100%;height:100%;display:block}
+:root[data-theme="light"] .portal-mark.driving-mark{
+  border-color:#c5dfe0!important;
+  background:linear-gradient(145deg,#e5f4f0,#e8effa)!important;
+  box-shadow:0 5px 13px rgba(35,63,81,.1),inset 0 1px 0 #fff;
+}
+:root[data-theme="light"] .portal-card-open:has(.driving-mark){
+  background:linear-gradient(110deg,#eef8f5,#f7f8fc)!important;
+  border-color:#d2e4e2!important;
+}
+:root[data-theme="dark"] .portal-card-open:has(.driving-mark){
+  background:linear-gradient(110deg,#1b292e,#1b1a18)!important;
+  border-color:#355550!important;
+}
