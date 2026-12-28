@@ -1500,3 +1500,22 @@ body,.app-shell{font-size:14px}
   .scholar-callout{padding:16px 13px}
   .tool-card,.guide-card,.tracker-card,.filter-panel{padding:12px}
 }
+
+
+/* Fit homepage action cards to their icon and two-line labels. */
+.action-card{display:grid;grid-template-columns:38px minmax(0,1fr) 30px;grid-template-rows:auto auto;align-items:center;column-gap:12px;row-gap:4px;min-height:108px;padding:11px 14px}
+.action-card:first-child,:root[data-theme="dark"] .action-card:first-child{min-height:108px}
+.action-icon{grid-column:1;grid-row:1 / span 2;align-self:center;width:36px;height:36px;margin:0}
+.action-card strong{grid-column:2;grid-row:1;align-self:end;margin:0;font-size:14px;line-height:1.25}
+.action-card small{grid-column:2;grid-row:2;align-self:start;font-size:11px;line-height:1.35;overflow-wrap:anywhere}
+.action-number{top:12px;right:12px;font-size:9px}
+.action-arrow{grid-column:3;grid-row:1 / span 2;align-self:center;justify-self:end;width:30px;height:30px}
+@media(max-width:700px){
+  .action-card{min-height:94px;padding:10px 12px;column-gap:10px;row-gap:3px}
+  .action-card:first-child,:root[data-theme="dark"] .action-card:first-child{min-height:94px}
+  .action-icon{width:34px;height:34px}
+  .action-card strong{font-size:13px}
+  .action-card small{font-size:11px}
+  .action-arrow{width:28px;height:28px}
+  .action-number{top:10px;right:10px}
+}
