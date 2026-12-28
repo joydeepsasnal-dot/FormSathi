@@ -1685,3 +1685,36 @@ body,.app-shell{font-size:14px}
 @media(max-width:700px){
   .action-section .section-heading-row h2{font-size:clamp(23px,6.1vw,27px)}
 }
+
+
+/* Official-site checker: calm security cues with a soft, abstract background. */
+.site-checker{position:relative;isolation:isolate;overflow:hidden;gap:14px;padding:21px 22px;border:1px solid rgba(148,188,210,.28);border-radius:18px;background:radial-gradient(ellipse at 88% 15%,rgba(129,239,203,.16),transparent 28%),radial-gradient(ellipse at 72% 105%,rgba(104,133,230,.18),transparent 42%),linear-gradient(125deg,#14233a,#173043 68%,#1c3a43);box-shadow:0 16px 38px rgba(3,9,23,.22),inset 0 1px 0 rgba(255,255,255,.04)}
+.site-checker::before{position:absolute;top:-128px;right:5%;z-index:0;width:300px;height:300px;border:1px solid rgba(162,240,211,.15);border-radius:50%;box-shadow:0 0 0 22px rgba(162,240,211,.035),0 0 0 46px rgba(162,240,211,.025);content:"";pointer-events:none}
+.site-checker>*{position:relative;z-index:1}
+.site-checker-intro{align-items:center;gap:13px}
+.site-checker-icon{width:44px;height:44px;border:1px solid rgba(163,239,211,.3);border-radius:14px;background:linear-gradient(145deg,#254759,#1c4a4a);color:#a5f1ce;box-shadow:0 6px 16px rgba(3,12,22,.18),inset 0 1px 0 rgba(255,255,255,.08)}
+.site-checker-intro h2{font-family:'Outfit','DM Sans',sans-serif;font-size:22px;font-weight:600;letter-spacing:-.45px}
+.site-checker-intro p{font-size:13px;line-height:1.55}
+.site-checker-form{gap:10px}
+.site-checker-form input{min-height:48px;padding:0 15px;border-color:rgba(161,190,211,.24)!important;border-radius:11px;background:rgba(10,17,29,.68)!important;color:#edf6f5!important;box-shadow:inset 0 1px 3px rgba(0,0,0,.2)}
+.site-checker-form input:focus{border-color:#8ee3c2!important;box-shadow:0 0 0 3px rgba(142,227,194,.14)}
+.site-checker-form input::placeholder{color:#9aaac0}
+.site-checker-form button{min-height:48px;padding:0 16px;border:1px solid #f28a48!important;border-radius:11px;background:linear-gradient(135deg,#ff9a55,#eb7533)!important;color:#24190f!important;box-shadow:0 7px 18px rgba(237,121,52,.2)}
+.site-checker-form button:hover{filter:brightness(1.06);transform:translateY(-1px)}
+.site-checker-hint{font-size:12px;line-height:1.55}
+.site-checker-browse{min-height:38px;padding:8px 12px;border:1px solid rgba(154,239,202,.22);border-radius:999px;background:rgba(152,235,198,.07);color:#a8f0cb!important;font-size:12px;transition:background .16s,border-color .16s,transform .16s}
+.site-checker-browse:hover{background:rgba(152,235,198,.13);border-color:rgba(154,239,202,.38);transform:translateY(-1px)}
+:root[data-theme="light"] .site-checker{border-color:#d7e4e4;background:radial-gradient(ellipse at 88% 15%,rgba(96,195,158,.13),transparent 28%),radial-gradient(ellipse at 72% 105%,rgba(105,134,226,.1),transparent 42%),linear-gradient(125deg,#f3f7fb,#edf7f3 68%,#f7faf4);box-shadow:0 12px 30px rgba(31,52,70,.08),inset 0 1px 0 #fff}
+:root[data-theme="light"] .site-checker::before{border-color:rgba(86,158,127,.16);box-shadow:0 0 0 22px rgba(86,158,127,.035),0 0 0 46px rgba(86,158,127,.025)}
+:root[data-theme="light"] .site-checker-icon{background:linear-gradient(145deg,#def3e8,#e6edfb);border-color:#cfe1d8;color:#356d55}
+:root[data-theme="light"] .site-checker-intro h2{color:#1b3046}
+:root[data-theme="light"] .site-checker-intro p,:root[data-theme="light"] .site-checker-hint{color:#576b7a}
+:root[data-theme="light"] .site-checker-form input{background:rgba(255,255,255,.9)!important;border-color:#d0dce2!important;color:#21394b!important}
+:root[data-theme="light"] .site-checker-form input::placeholder{color:#778998}
+:root[data-theme="light"] .site-checker-browse{border-color:#cfe4d7;background:rgba(255,255,255,.6);color:#296347!important}
+:root[data-theme="light"] .site-checker-browse:hover{background:#fff}
+.portal-mark.digilocker-mark{border:1px solid #bfd8f0!important;border-radius:11px;background:linear-gradient(145deg,#edf6ff,#dcecff)!important;color:#2269bd!important;box-shadow:inset 0 1px 0 #fff,0 3px 8px rgba(30,84,150,.1)}
+.portal-mark.voter-mark{border:1px solid #cce3d5!important;border-radius:11px;background:linear-gradient(145deg,#eff8f0,#e2f0e8)!important;color:#31745b!important;box-shadow:inset 0 1px 0 #fff,0 3px 8px rgba(38,97,67,.1)}
+:root[data-theme="dark"] .portal-mark.digilocker-mark{border-color:#385c84!important;background:linear-gradient(145deg,#243f63,#1e3552)!important}
+:root[data-theme="dark"] .portal-mark.voter-mark{border-color:#3c6b55!important;background:linear-gradient(145deg,#234b43,#1d3d3a)!important}
+@media(max-width:700px){.site-checker{gap:12px;padding:16px}.site-checker::before{top:-140px;right:-90px;width:240px;height:240px}.site-checker-intro{gap:10px}.site-checker-icon{width:40px;height:40px;border-radius:12px}.site-checker-intro h2{font-size:20px}.site-checker-form input,.site-checker-form button{min-height:44px}}
