@@ -1540,3 +1540,65 @@ body,.app-shell{font-size:14px}
   .trust-row>span:nth-child(2){flex:1;min-width:120px}
   .trust-shield{display:none}
 }
+
+
+/* Unified mint-to-lime palette for the four homepage actions. */
+:root[data-theme="dark"] .action-grid .action-card,
+:root[data-theme="light"] .action-grid .action-card,
+:root[data-theme="dark"] .action-grid .action-card:first-child,
+:root[data-theme="light"] .action-grid .action-card:first-child{
+  background:linear-gradient(132deg,#a7f4ce 0%,#c8f39e 54%,#e2f57e 100%)!important;
+  border-color:#bcebcf!important;
+  color:#172c24!important;
+  box-shadow:0 10px 24px rgba(88,147,103,.14);
+}
+:root[data-theme="dark"] .action-grid .action-card:hover,
+:root[data-theme="light"] .action-grid .action-card:hover{
+  border-color:#8bdab1!important;
+  box-shadow:0 14px 30px rgba(76,139,94,.2);
+  transform:translateY(-2px);
+}
+:root[data-theme="dark"] .action-grid .action-card strong,
+:root[data-theme="light"] .action-grid .action-card strong{
+  color:#172c24!important;
+  font-family:'Playfair Display',Georgia,serif;
+  font-size:15px;
+  font-weight:600;
+  letter-spacing:-.12px;
+}
+:root[data-theme="dark"] .action-grid .action-card small,
+:root[data-theme="light"] .action-grid .action-card small{
+  color:#31483c!important;
+  font-family:'DM Sans',sans-serif;
+  font-size:11px;
+  line-height:1.4;
+}
+:root[data-theme="dark"] .action-grid .action-number,
+:root[data-theme="light"] .action-grid .action-number{
+  color:#355846!important;
+  font-family:'DM Sans',sans-serif;
+  font-weight:700;
+  letter-spacing:.6px;
+}
+:root[data-theme="dark"] .action-grid .action-icon,
+:root[data-theme="light"] .action-grid .action-icon{
+  display:grid;
+  place-items:center;
+  border:1px solid rgba(37,84,57,.12);
+  border-radius:12px;
+  background:rgba(255,255,255,.55)!important;
+  color:#173b2b!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.65);
+}
+:root[data-theme="dark"] .action-grid .action-arrow,
+:root[data-theme="light"] .action-grid .action-arrow{
+  border-color:rgba(38,79,56,.16)!important;
+  border-radius:50%;
+  background:rgba(255,255,255,.65)!important;
+  color:#173b2b!important;
+  box-shadow:0 3px 9px rgba(31,66,46,.09);
+}
+@media(max-width:700px){
+  :root[data-theme="dark"] .action-grid .action-card strong,
+  :root[data-theme="light"] .action-grid .action-card strong{font-size:14px}
+}
