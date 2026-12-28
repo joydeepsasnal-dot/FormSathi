@@ -2041,3 +2041,62 @@ body,.app-shell{font-size:14px}
 @media(max-width:380px){
   .portal-preview-grid{grid-template-columns:minmax(0,1fr)}
 }
+
+
+/* FormSathi wordmark and application-guide emblem */
+.brand{
+  min-width:max-content;
+  gap:11px;
+  color:#eef2ff;
+  font-family:'Outfit','DM Sans',sans-serif;
+  font-size:18px;
+  font-weight:650;
+  letter-spacing:-.55px;
+}
+.brand-mark{
+  width:43px;
+  height:43px;
+  flex:0 0 43px;
+  border:1px solid rgba(255,255,255,.62);
+  border-radius:15px;
+  background:linear-gradient(140deg,#9cebd0 3%,#c3c8fb 100%);
+  color:#14243d;
+  box-shadow:0 7px 18px rgba(2,9,24,.18),inset 0 1px 0 rgba(255,255,255,.7);
+  transition:transform .2s ease,box-shadow .2s ease,filter .2s ease;
+}
+.brand-symbol{display:block;width:35px;height:35px;filter:drop-shadow(0 2px 2px rgba(9,22,42,.12))}
+.brand:hover .brand-mark{transform:translateY(-1px) rotate(-2deg);box-shadow:0 10px 22px rgba(2,9,24,.24),inset 0 1px 0 rgba(255,255,255,.8)}
+.brand-wordmark{display:grid;gap:4px;min-width:0;text-align:left}
+.brand-name{display:block;white-space:nowrap;line-height:.98}
+.brand-accent{color:#9cebd0}
+.brand-wordmark small{
+  display:block;
+  margin:0;
+  color:#9eabc4;
+  font-family:'Outfit','DM Sans',sans-serif;
+  font-size:7px;
+  font-weight:600;
+  letter-spacing:1.15px;
+  line-height:1.15;
+}
+:root[data-theme="light"] .brand{color:#192c48}
+:root[data-theme="light"] .brand-accent{color:#43896d}
+:root[data-theme="light"] .brand-wordmark small{color:#71809a}
+:root[data-theme="dark"] .brand{color:#f0f3ff}
+:root[data-theme="dark"] .brand-accent{color:#9cebd0}
+:root[data-theme="dark"] .brand-wordmark small{color:#9eabc4}
+@media(max-width:700px){
+  .brand{gap:9px;font-size:17px}
+  .brand-mark{width:40px;height:40px;flex-basis:40px;border-radius:14px}
+  .brand-symbol{width:33px;height:33px}
+  .brand-wordmark{gap:3px}
+  .brand-wordmark small{font-size:6.5px;letter-spacing:1px}
+}
+@media(max-width:380px){
+  .brand{font-size:16px}
+  .brand-wordmark small{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+  .brand-mark{transition:none}
+  .brand:hover .brand-mark{transform:none}
+}
