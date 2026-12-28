@@ -2,7 +2,7 @@ import { type FormEvent, useEffect, useRef, useState } from 'react'
 import DocumentChecker from './DocumentChecker'
 import GuidedApplicationSetup from './GuidedApplicationSetup'
 import { type ApplicationKind } from './data/documentRequirements'
-import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp, ArrowUpRight, BadgeCheck, Bell, BookOpen, CalendarDays, Check, CheckCircle2, ChevronDown, ChevronRight, CircleAlert, CircleHelp, ClipboardCheck, Download, FileCheck2, FileImage, FileText, Globe2, GraduationCap, HeartHandshake, ImagePlus, Languages, Menu, MoreHorizontal, Moon, Plus, Search, ShieldCheck, Sparkles, Sun, Trash2, Upload, X } from 'lucide-react'
+import { type LucideIcon, ArrowDown, ArrowLeft, ArrowRight, ArrowUp, ArrowUpRight, Atom, Award, BadgeCheck, Bell, BookOpen, Building2, CalendarDays, Check, CheckCircle2, ChevronDown, ChevronRight, CircleAlert, CircleHelp, ClipboardCheck, Download, FileCheck2, FileImage, FileText, Flame, Globe2, GraduationCap, Hammer, HandCoins, HeartHandshake, HeartPulse, House, ImagePlus, Languages, Leaf, Menu, MoreHorizontal, Moon, PiggyBank, Plus, Search, ShieldCheck, Sparkles, Sprout, Store, Sun, Trash2, Upload, Utensils, WalletCards, Wheat, X } from 'lucide-react'
 
 type Page = 'home' | 'portals' | 'portal-detail' | 'scholarships' | 'guide' | 'setup' | 'toolkit' | 'ssc' | 'tracker' | 'checker'
 type GuideTab = 'steps' | 'eligibility' | 'review'
@@ -52,6 +52,31 @@ const scholarships: Scholarship[] = [
 
 type Portal = { name: string; aliases: string; domain: string; href: string; icon: string; tag: string; kind: 'service' | 'exam' | 'scheme'; brand?: 'aadhaar' | 'pan' | 'digilocker' | 'voter' }
 type PortalCategory = 'identity' | 'education' | 'welfare' | 'farming' | 'finance'
+
+const portalMarkMap: Record<string, { Icon: LucideIcon; tone: string }> = {
+  'scholarship portals': { Icon: GraduationCap, tone: 'scholarship' },
+  'ssc exams': { Icon: BadgeCheck, tone: 'ssc' },
+  'jee main': { Icon: Atom, tone: 'jee' },
+  'wbjee': { Icon: BookOpen, tone: 'wbjee' },
+  'annapurna yojana': { Icon: Wheat, tone: 'annapurna' },
+  'pradhan mantri garib kalyan anna yojana': { Icon: Utensils, tone: 'food' },
+  'sukanya samriddhi yojana': { Icon: PiggyBank, tone: 'sukanya' },
+  'ayushman bharat pm-jay': { Icon: HeartPulse, tone: 'ayushman' },
+  'pm ujjwala yojana': { Icon: Flame, tone: 'ujjwala' },
+  'pm-kisan samman nidhi': { Icon: Sprout, tone: 'kisan' },
+  'pm fasal bima yojana': { Icon: ShieldCheck, tone: 'fasal' },
+  'pm awas yojana (urban)': { Icon: Building2, tone: 'awas-urban' },
+  'pm awas yojana–gramin': { Icon: House, tone: 'awas-gramin' },
+  'pm svanidhi': { Icon: Store, tone: 'svanidhi' },
+  'pm mudra yojana': { Icon: HandCoins, tone: 'mudra' },
+  'pm vishwakarma': { Icon: Hammer, tone: 'vishwakarma' },
+  'pm surya ghar muft bijli yojana': { Icon: Sun, tone: 'surya' },
+  'atal pension yojana': { Icon: CalendarDays, tone: 'pension' },
+  'lakshmir bhandar': { Icon: WalletCards, tone: 'lakshmir' },
+  'krishak bandhu': { Icon: Leaf, tone: 'krishak' },
+  'yogyashree': { Icon: Award, tone: 'yogyashree' },
+  'mukhyamantri abhyudaya yojana': { Icon: BookOpen, tone: 'abhyudaya' },
+}
 const portalCategories: { id: PortalCategory; en: string; bn: string }[] = [
   { id: 'identity', en: 'Identity & documents', bn: 'পরিচয় ও নথি' },
   { id: 'education', en: 'Exams & education', bn: 'পরীক্ষা ও শিক্ষা' },
@@ -118,7 +143,9 @@ function PortalMark({ portal, className }: { portal: Portal; className: string }
   if (portal.name.toLowerCase().includes('driving licence')) {
     return <span className={className + ' portal-mark driving-mark'} aria-hidden="true"><svg viewBox="0 0 40 40" fill="none"><rect x="4.5" y="4.5" width="31" height="31" rx="9" fill="#18364A" stroke="#4D8A90" strokeWidth="1.3"/><path d="m9 23.8 1.6-6.1c.3-1.1 1.1-1.8 2.2-1.8h14.4c1.1 0 1.9.7 2.2 1.8l1.6 6.1v4.6H9v-4.6Z" fill="#A5EED3" stroke="#DDFBF0" strokeWidth="1.4" strokeLinejoin="round"/><path d="m12.1 16 1.4-3.7c.3-.8 1.1-1.3 2-1.3h8.9c.9 0 1.7.5 2 1.3l1.4 3.7M9.8 21h20.4M12.5 25.1h.1m14.8 0h.1" stroke="#18364A" strokeWidth="1.6" strokeLinecap="round"/><rect x="23.7" y="23.4" width="10.6" height="10.2" rx="3" fill="#FFFDF8" stroke="#80CFB4" strokeWidth="1.2"/><path d="m26.2 28.4 1.8 1.7 3.6-3.8" stroke="#278869" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg></span>
   }
-  return <span className={className} aria-hidden="true">{portal.icon}</span>
+  const mark = portalMarkMap[portal.name.toLowerCase()] ?? { Icon: portal.kind === 'exam' ? BadgeCheck : portal.kind === 'scheme' ? HeartHandshake : Globe2, tone: 'general' }
+  const MarkIcon = mark.Icon
+  return <span className={`${className} portal-mark portal-symbol-mark portal-symbol-${mark.tone}`} aria-hidden="true"><MarkIcon size={22} strokeWidth={1.8}/></span>
 }
 
 function PortalGuide({ portal, isBn, onBack, onOpenToolkit, onOpenChecker }: { portal: Portal; isBn: boolean; onBack: () => void; onOpenToolkit: () => void; onOpenChecker: () => void }) {
